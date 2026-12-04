@@ -20,7 +20,7 @@ public class Archivio {
     private List<Docente> docenti;
 
     /** Tutte le prenotazioni, singole e della serie */
-    private List<Prenotazione> prenotazioni
+    private List<Prenotazione> prenotazioni;
 
     /**
      * @brief Crea un archivio vuoto, senza aule, docenti né prenotazioni.
