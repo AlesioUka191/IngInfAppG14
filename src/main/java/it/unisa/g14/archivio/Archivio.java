@@ -2,7 +2,7 @@ package it.unisa.g14.archivio;
 
 import it.unisa.g14.modello.Aula;
 import it.unisa.g14.modello.Docente;
-//import it.unisa.g14.modello.Prenotazione;
+import it.unisa.g14.modello.Prenotazione;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -20,7 +20,7 @@ public class Archivio {
     private List<Docente> docenti;
 
     /** Tutte le prenotazioni, singole e della serie */
-    //private List<Prenotazione> prenotazioni;
+    private List<Prenotazione> prenotazioni;
 
     /**
      * @brief Crea un archivio vuoto, senza aule, docenti né prenotazioni.
@@ -49,7 +49,7 @@ public class Archivio {
      * @brief Restituisce la lista delle prenotazioni.
      * @return la lista delle prenotazioni, modificabile dai servizi
      */
-    //public List<Prenotazione> getPrenotazione() { return prenotazione; }
+    public List<Prenotazione> getPrenotazioni() { return prenotazioni; }
 
     /**
      * @brief Cerca un'aula per codice, senza distinguere maiuscole e minuscole (A10).
@@ -87,7 +87,7 @@ public class Archivio {
      * @param id l'identificativo della prenotazione
      * @return la prenotazione trovata, oppure null se non esiste o se l'id è null
      */
-    /**public Prenotazione trovaPrenotazione( String id ) {
+    public Prenotazione trovaPrenotazione( String id ) {
         if (id == null) {
             return null;
         }
@@ -97,5 +97,5 @@ public class Archivio {
             }
         }
         return null;
-    }*/
+    }
 }
