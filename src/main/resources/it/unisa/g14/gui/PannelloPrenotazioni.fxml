@@ -1,1 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
 
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="it.unisa.g14.gui.PannelloPrenotazioni">
+
+    <top>
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <padding><Insets top="12" right="15" bottom="12" left="15"/></padding>
+            <ComboBox fx:id="comboFiltroAula" promptText="Filtra per aula" prefWidth="170"/>
+            <ComboBox fx:id="comboFiltroDocente" promptText="Filtra per docente" prefWidth="200"/>
+            <Button text="Mostra tutte" onAction="#onMostraTutte"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button text="Aule libere..." onAction="#onAuleLibere"/>
+        </HBox>
+    </top>
+
+    <center>
+        <TableView fx:id="tabellaPrenotazioni">
+            <columns>
+                <TableColumn fx:id="colData" text="DATA" prefWidth="100"/>
+                <TableColumn fx:id="colOrario" text="ORARIO" prefWidth="115"/>
+                <TableColumn fx:id="colAula" text="AULA" prefWidth="90"/>
+                <TableColumn fx:id="colDocente" text="DOCENTE" prefWidth="190"/>
+                <TableColumn fx:id="colAttivita" text="ATTIVITÀ" prefWidth="210"/>
+                <TableColumn fx:id="colSerie" text="SERIE" prefWidth="70"/>
+            </columns>
+            <columnResizePolicy>
+                <TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/>
+            </columnResizePolicy>
+        </TableView>
+    </center>
+
+    <bottom>
+        <VBox spacing="10" style="-fx-background-color: #f8f9fa; -fx-border-color: #dee2e6; -fx-border-width: 1 0 0 0;">
+            <padding><Insets top="12" right="15" bottom="15" left="15"/></padding>
+            <Label text="NUOVA PRENOTAZIONE / GESTIONE" style="-fx-font-weight: bold; -fx-font-size: 12px;"/>
+            <HBox spacing="8" alignment="CENTER_LEFT">
+                <DatePicker fx:id="pickerData" promptText="Data" prefWidth="125"/>
+                <ComboBox fx:id="comboInizio" promptText="Inizio" prefWidth="90"/>
+                <ComboBox fx:id="comboFine" promptText="Fine" prefWidth="90"/>
+                <ComboBox fx:id="comboAula" promptText="Aula" prefWidth="105"/>
+                <ComboBox fx:id="comboDocente" promptText="Docente" prefWidth="150"/>
+                <ComboBox fx:id="comboTipo" promptText="Tipo" prefWidth="115"/>
+                <TextField fx:id="campoNomeAttivita" promptText="Nome attività" HBox.hgrow="ALWAYS"/>
+            </HBox>
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <CheckBox fx:id="checkSerie" text="Ripeti ogni settimana fino al"/>
+                <DatePicker fx:id="pickerTermine" promptText="Data termine" prefWidth="135"/>
+            </HBox>
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <Button text="Inserisci" onAction="#onInserisci" style="-fx-font-weight: bold;"/>
+                <Button text="Cambia aula" onAction="#onCambiaAula"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button text="Cancella" onAction="#onCancella" style="-fx-text-fill: #b00020;"/>
+                <Button text="Cancella serie" onAction="#onCancellaSerie" style="-fx-text-fill: #b00020;"/>
+            </HBox>
+        </VBox>
+    </bottom>
+
+</BorderPane>
