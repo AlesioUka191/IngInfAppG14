@@ -29,7 +29,13 @@ Package previsti (da confermare in riunione):
 | `it.unisa.g14.storage` | Da compilare |
 | `it.unisa.g14.ui` | Da compilare |
 
-Diagramma dei package: `img/package.png` (da inserire)
+Diagramma dei package:
+
+![Diagramma dei package](img/package.png)
+
+Il codice è diviso in cinque package sotto `it.unisa.g14` (`gui`, `servizi`, `modello`, `archivio`, `eccezioni`) più la classe `Main`.
+Le dipendenze vanno in una sola direzione: `gui` → `servizi` → `archivio` → `modello`; nessun package dipende da `gui`.
+Solo `gui` (e `Main`) usano JavaFX e solo `archivio` usa Jackson. Sorgente: `uml/package.puml`.
 
 ### 1.2 Scelte tecniche
 - Linguaggio e build: Java 17, Maven (vincolo NF2.1)
@@ -39,7 +45,13 @@ Diagramma dei package: `img/package.png` (da inserire)
 ## 2. Modello statico
 
 ### 2.1 Diagramma delle classi
-Diagramma generale: `img/classi.png` (da inserire)
+Diagramma generale:
+
+![Diagramma delle classi](img/classi.png)
+
+Il diagramma riporta tutte le classi presenti in `src/main/java` con i loro campi e i metodi pubblici.
+`Archivio` contiene (composizione) le liste di `Aula`, `Docente` e `Prenotazione`; i tre servizi usano `Archivio` per i dati e `ArchivioFile` per il salvataggio, e lanciano `DatiNonValidiException` o `ConflittoException`.
+I pannelli della `gui` conoscono solo i servizi; `ServizioPrenotazioni` delega il controllo delle sovrapposizioni a `ControlloSovrapposizioni`, che restituisce un `Conflitto`. Sorgente: `uml/classi.puml`.
 
 ### 2.2 Descrizione delle classi
 Per ogni classe: responsabilità, attributi principali, metodi pubblici, collegamento con i requisiti.
@@ -50,10 +62,26 @@ Per ogni classe: responsabilità, attributi principali, metodi pubblici, collega
 
 ### 2.3 Commenti sul design
 Obbligatorio. Commentare:
-- **Coesione:** da compilare
-- **Accoppiamento:** da compilare
-- **Astrazione e assenza di duplicazioni:** da compilare
-- **Principi di buona progettazione applicati:** da compilare
+- **Coesione:** ogni package ha un solo compito.
+  - `modello` (`Aula`, `Docente`, `Prenotazione`, `TipoAttivita`) contiene solo i dati del dominio, con getter e pochi setter; non fa controlli né salvataggi.
+  - `archivio` tiene i dati in memoria (`Archivio`: le tre liste e la ricerca per chiave) e li rende persistenti (`ArchivioFile`: lettura e scrittura del file JSON, copia `.bak`, gestione del file danneggiato).
+  - `servizi` contiene la logica applicativa: un servizio per entità (`ServizioAule`, `ServizioDocenti`, `ServizioPrenotazioni`) più `ControlloSovrapposizioni`, che fa solo il controllo dei conflitti e lo restituisce come `Conflitto`.
+  - `eccezioni` raccoglie gli errori che la logica segnala all'interfaccia (`DatiNonValidiException`, `ConflittoException`).
+  - `gui` contiene solo i controller JavaFX (`FinestraPrincipale` e un pannello per scheda): leggono i campi, chiamano un servizio e mostrano il risultato o l'errore.
+- **Accoppiamento:** le dipendenze vanno in una sola direzione.
+  - La `gui` usa i servizi e le classi del `modello`; i servizi non conoscono la `gui` e comunicano gli errori solo con le eccezioni, quindi la grafica si può cambiare senza toccare la logica.
+  - I servizi dipendono da `Archivio` (dati in memoria) e da `ArchivioFile` (salvataggio), che ricevono nel costruttore; `ServizioPrenotazioni` dipende anche da `ControlloSovrapposizioni`.
+  - Solo `ArchivioFile` conosce il formato JSON e la libreria Jackson: se cambia il formato del file cambia una sola classe.
+  - `Prenotazione` fa riferimento ad aula e docente con il codice e l'e-mail, non con gli oggetti: il modello resta semplice e il file non duplica i dati.
+- **Astrazione e assenza di duplicazioni:** la regola di sovrapposizione (stessa data e `inizioA < fineB` e `inizioB < fineA`) è scritta una sola volta, in `ControlloSovrapposizioni`, ed è usata per l'inserimento singolo, per ogni data di una serie e per il cambio aula. Una serie ricorrente non è una classe a parte ma un insieme di `Prenotazione` con lo stesso `idSerie`. La ricerca per chiave (`trovaAula`, `trovaDocente`, `trovaPrenotazione`) è solo in `Archivio`.
+- **Principi di buona progettazione applicati:**
+  - separazione tra presentazione (`gui`), logica (`servizi`) e dati (`modello`, `archivio`);
+  - information hiding: tutti i campi sono privati; il codice dell'aula, l'e-mail del docente e l'id della prenotazione non hanno setter, quindi una chiave non si può cambiare dopo la creazione;
+  - principio di singola responsabilità: per esempio `ArchivioFile` si occupa solo del file e `ControlloSovrapposizioni` solo dei conflitti;
+  - eccezioni dedicate e controllate, con un messaggio già pronto per l'utente, invece di valori di ritorno speciali.
+- **Punti deboli:**
+  - `ServizioPrenotazioni` ha molti metodi pubblici (inserimento singolo e ricorrente, cambio aula, due tipi di cancellazione, aule libere, elenco): è la classe meno coesa e, se cresce ancora, andrà divisa.
+  - Tutti i servizi dipendono direttamente dalla classe concreta `Archivio` e ne modificano le liste: un cambiamento di `Archivio` tocca tutti i servizi, e nei test non si può sostituire con un'implementazione finta senza un'interfaccia.
 
 ## 3. Modello dinamico
 
