@@ -38,6 +38,9 @@ public class PannelloPrenotazioni {
     private ServizioAule servizioAule;
     private ServizioDocenti servizioDocenti;
 
+    /**
+     * @brief Chiamato da JavaFX dopo il caricamento dell'FXML: prepara le ore selezionabili (08-20), i tipi di attivita' e il campo della data termine.
+     */
     @FXML
     public void initialize() {
         for (int ora = 8; ora <= 20; ora++) {
@@ -48,6 +51,12 @@ public class PannelloPrenotazioni {
         pickerTermine.disableProperty().bind(checkSerie.selectedProperty().not());
     }
 
+    /**
+     * @brief Collega il pannello ai servizi e aggiorna elenchi e tabella.
+     * @param servizioPrenotazioni il servizio usato per leggere e modificare le prenotazioni
+     * @param servizioAule         il servizio da cui leggere le aule per le liste di scelta
+     * @param servizioDocenti      il servizio da cui leggere i docenti per le liste di scelta
+     */
     public void setServizio(ServizioPrenotazioni servizioPrenotazioni,
                             ServizioAule servizioAule,
                             ServizioDocenti servizioDocenti) {
