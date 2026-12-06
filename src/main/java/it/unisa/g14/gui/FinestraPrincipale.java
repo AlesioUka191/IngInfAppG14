@@ -5,7 +5,10 @@ import it.unisa.g14.servizi.ServizioDocenti;
 import it.unisa.g14.servizi.ServizioPrenotazioni;
 import javafx.fxml.FXML;
 
-/** @brief Controller della finestra principale: distribuisce i servizi ai pannelli. */
+/**
+ * @brief Controller della finestra principale: distribuisce i servizi ai pannelli.
+ * @author Antonio Toriello
+ */
 public class FinestraPrincipale {
 
     @FXML private PannelloAule pannelloAuleController;

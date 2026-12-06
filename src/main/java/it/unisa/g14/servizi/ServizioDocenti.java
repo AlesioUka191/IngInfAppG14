@@ -8,7 +8,7 @@ import java.util.List;
 
 /**
  * @brief Gestisce le operazioni sui docenti: inserimento, modifica, cancellazione, elenco e ricerca.
- * @author vtvcc
+ * @author Vito Vecchio
  */
 public class ServizioDocenti {
 

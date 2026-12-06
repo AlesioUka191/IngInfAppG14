@@ -5,7 +5,10 @@ import it.unisa.g14.servizi.ServizioDocenti;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 
-/** @brief Controller del pannello di gestione dei docenti. */
+/**
+ * @brief Controller del pannello di gestione dei docenti.
+ * @author Antonio Toriello
+ */
 public class PannelloDocenti {
 
     @FXML private TextField campoRicerca;

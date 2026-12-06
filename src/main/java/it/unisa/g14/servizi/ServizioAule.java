@@ -8,7 +8,7 @@ import java.util.List;
 
 /**
  * @brief Gestisce le operazioni sulle aule: inserimento, modifica, cancellazione, ricerca e stato di agibilità.
- * @author vtvcc
+ * @author Vito Vecchio
  */
 public class ServizioAule {
 

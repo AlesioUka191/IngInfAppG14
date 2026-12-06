@@ -14,6 +14,7 @@ import it.unisa.g14.modello.Prenotazione;
  * la stessa aula (FI3.3) oppure lo stesso docente (FI3.4).
  *
  * La classe non modifica l'archivio: lo legge e basta.
+ * @author Alessandro Ruocco
  */
 public class ControlloSovrapposizioni {
 

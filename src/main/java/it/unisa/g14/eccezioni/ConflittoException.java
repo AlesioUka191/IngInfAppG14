@@ -9,6 +9,7 @@ package it.unisa.g14.eccezioni;
  *
  * E' un'eccezione controllata (extends Exception): chi chiama inserisci,
  * inserisciSerie o cambiaAula e' obbligato dal compilatore a gestirla.
+ * @author Alessandro Ruocco
  */
 public class ConflittoException extends Exception {
 

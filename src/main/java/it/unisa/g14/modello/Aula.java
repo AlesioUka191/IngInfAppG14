@@ -1,7 +1,7 @@
 package it.unisa.g14.modello;
 /**
  * @brief rappresenta un'aula universitaria prenotabile.
- * @author vtvcc
+ * @author Vito Vecchio
  */
 
 public class Aula {
@@ -48,7 +48,7 @@ public class Aula {
     public int getCapienza(){return capienza;}
     
     /**
-    *@brief selezione della capienza massima dell'aula.
+    *@brief Imposta la capienza dell'aula.
     *@param capienza nuova capienza dell'aula. 
     */
     public void setCapienza(int capienza){this.capienza=capienza;}

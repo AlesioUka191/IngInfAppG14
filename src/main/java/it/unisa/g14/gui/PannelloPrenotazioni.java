@@ -11,7 +11,10 @@ import java.time.LocalTime;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 
-/** @brief Controller del pannello di gestione delle prenotazioni. */
+/**
+ * @brief Controller del pannello di gestione delle prenotazioni.
+ * @author Antonio Toriello
+ */
 public class PannelloPrenotazioni {
 
     @FXML private ComboBox<Aula> comboFiltroAula;
@@ -43,8 +46,10 @@ public class PannelloPrenotazioni {
      */
     @FXML
     public void initialize() {
-        for (int ora = 8; ora <= 20; ora++) {
+        for (int ora = 8; ora <= 19; ora++) {
             comboInizio.getItems().add(LocalTime.of(ora, 0));
+        }
+        for (int ora = 8; ora <= 20; ora++) {
             comboFine.getItems().add(LocalTime.of(ora, 0));
         }
         comboTipo.getItems().setAll(TipoAttivita.values());
