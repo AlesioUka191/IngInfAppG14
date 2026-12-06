@@ -12,7 +12,12 @@ public class FinestraPrincipale {
     @FXML private PannelloDocenti pannelloDocentiController;
     @FXML private PannelloPrenotazioni pannelloPrenotazioniController;
 
-    /** @brief Collega i servizi applicativi ai tre pannelli delle schede. */
+    /**
+     * @brief Collega i servizi applicativi ai tre pannelli delle schede.
+     * @param servizioAule         il servizio delle aule, passato a PannelloAule
+     * @param servizioDocenti      il servizio dei docenti, passato a PannelloDocenti
+     * @param servizioPrenotazioni il servizio delle prenotazioni, passato a PannelloPrenotazioni
+     */
     public void initServizi(ServizioAule servizioAule,
                             ServizioDocenti servizioDocenti,
                             ServizioPrenotazioni servizioPrenotazioni) {

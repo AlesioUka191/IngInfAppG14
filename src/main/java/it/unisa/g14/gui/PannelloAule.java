@@ -27,11 +27,18 @@ public class PannelloAule {
 
     private ServizioAule servizioAule;
 
+    /**
+     * @brief Chiamato da JavaFX dopo il caricamento dell'FXML: prepara le colonne della tabella delle aule.
+     */
     @FXML
     public void initialize() {
         // TODO: collegare le colonne con PropertyValueFactory e il listener di selezione riga
     }
 
+    /**
+     * @brief Collega il pannello al servizio delle aule e aggiorna la tabella.
+     * @param servizioAule il servizio usato per leggere e modificare le aule
+     */
     public void setServizio(ServizioAule servizioAule) {
         this.servizioAule = servizioAule;
         aggiornaTabella();

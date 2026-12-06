@@ -20,11 +20,18 @@ public class PannelloDocenti {
 
     private ServizioDocenti servizioDocenti;
 
+    /**
+     * @brief Chiamato da JavaFX dopo il caricamento dell'FXML: prepara le colonne della tabella dei docenti.
+     */
     @FXML
     public void initialize() {
         // TODO: collegare le colonne con PropertyValueFactory e disabilitare campoEmail alla selezione
     }
 
+    /**
+     * @brief Collega il pannello al servizio dei docenti e aggiorna la tabella.
+     * @param servizioDocenti il servizio usato per leggere e modificare i docenti
+     */
     public void setServizio(ServizioDocenti servizioDocenti) {
         this.servizioDocenti = servizioDocenti;
         aggiornaTabella();
