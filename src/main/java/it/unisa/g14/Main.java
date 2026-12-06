@@ -4,7 +4,10 @@ import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
-/** @brief Avvia l'applicazione. */
+/**
+ * @brief Avvia l'applicazione.
+ * @author Alesio Uka
+ */
 public class Main extends Application {
     /**
      * @brief Apre la finestra principale caricando FinestraPrincipale.fxml.
