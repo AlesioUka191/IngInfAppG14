@@ -5,7 +5,10 @@ import it.unisa.g14.servizi.ServizioAule;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 
-/** @brief Controller del pannello di gestione delle aule. */
+/**
+ * @brief Controller del pannello di gestione delle aule.
+ * @author Antonio Toriello
+ */
 public class PannelloAule {
 
     @FXML private TextField campoRicerca;

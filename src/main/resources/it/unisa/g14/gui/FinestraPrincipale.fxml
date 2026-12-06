@@ -9,17 +9,17 @@
   <tabs>
     <Tab closable="false" text="Aule">
       <content>
-        <fx:include source="PannelloAule.fxml" />
+        <fx:include fx:id="pannelloAule" source="PannelloAule.fxml" />
       </content>
     </Tab>
     <Tab closable="false" text="Docenti">
       <content>
-        <fx:include source="PannelloDocenti.fxml" />
+        <fx:include fx:id="pannelloDocenti" source="PannelloDocenti.fxml" />
       </content>
     </Tab>
     <Tab closable="false" text="Prenotazioni">
       <content>
-        <fx:include source="PannelloPrenotazioni.fxml" />
+        <fx:include fx:id="pannelloPrenotazioni" source="PannelloPrenotazioni.fxml" />
       </content>
     </Tab>
   </tabs>

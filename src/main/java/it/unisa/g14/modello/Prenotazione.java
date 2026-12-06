@@ -17,6 +17,7 @@ import java.util.UUID;
  *
  * Una prenotazione ricorrente non e' una classe a parte: e' un insieme di
  * prenotazioni normali con lo stesso idSerie (ED3.5).
+ * @author Alessandro Ruocco
  */
 public class Prenotazione {
 

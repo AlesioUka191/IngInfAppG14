@@ -23,6 +23,7 @@ import java.util.List;
  * 3. modifica la lista delle prenotazioni in Archivio;
  * 4. salva su file con ArchivioFile (NF1.2); se il salvataggio non riesce,
  *    annulla la modifica in memoria, cosi' memoria e file restano uguali.
+ * @author Alessandro Ruocco
  */
 public class ServizioPrenotazioni {
 

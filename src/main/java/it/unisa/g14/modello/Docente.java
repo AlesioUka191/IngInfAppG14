@@ -2,6 +2,7 @@ package it.unisa.g14.modello;
 
 /**
  * @brief classe per determinare le caratteristiche del docente.
+ * @author Vito Vecchio
  */
 
 public class Docente{

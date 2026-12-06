@@ -11,6 +11,7 @@ import it.unisa.g14.modello.Prenotazione;
  * "l'aula e' occupata" oppure "il docente e' occupato" (FI3.3, FI3.4).
  *
  * La classe e' immutabile: i campi sono final e non ci sono setter.
+ * @author Alessandro Ruocco
  */
 public class Conflitto {
 
