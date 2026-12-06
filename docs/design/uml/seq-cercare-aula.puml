@@ -1,0 +1,43 @@
+@startuml seq-cercare-aula
+!pragma layout smetana
+title Cercare un'aula (UC1.5)
+autonumber
+
+actor Gestore
+participant ":PannelloAule" as PA
+participant ":ServizioAule" as SA
+participant ":Archivio" as A
+
+Gestore -> PA : scrive testo e/o capienza minima, preme "Cerca"
+activate PA
+PA -> PA : onCerca()
+alt e' indicato un testo
+  PA -> SA : cerca(testo)
+  activate SA
+  SA -> A : getAula()
+  A --> SA : aule
+  SA -> SA : tiene le aule con codice o nome\nche contengono il testo
+  SA --> PA : List<Aula>
+  deactivate SA
+else e' indicata solo la capienza minima
+  PA -> SA : cercaPerCapienza(minima)
+  activate SA
+  SA -> A : getAula()
+  A --> SA : aule
+  SA -> SA : tiene le aule con capienza >= minima
+  SA --> PA : List<Aula>
+  deactivate SA
+end
+alt lista vuota
+  PA --> Gestore : tabella vuota
+else
+  PA --> Gestore : mostra le aule in tabellaAule
+end
+deactivate PA
+
+Gestore -> PA : preme "Mostra tutte"
+PA -> PA : onMostraTutte()
+PA -> SA : elenco()
+SA --> PA : List<Aula>
+PA --> Gestore : tabella completa
+@enduml

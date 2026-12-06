@@ -1,0 +1,35 @@
+@startuml package
+!pragma layout smetana
+title Diagramma dei package - Prenotazione Aule (Gruppo 14)
+skinparam packageStyle rectangle
+
+package "it.unisa.g14" {
+  class Main
+  package "gui" as gui {
+  }
+  package "servizi" as servizi {
+  }
+  package "modello" as modello {
+  }
+  package "archivio" as archivio {
+  }
+  package "eccezioni" as eccezioni {
+  }
+}
+
+package "JavaFX" as javafx <<libreria>> {
+}
+package "Jackson" as jackson <<libreria>> {
+}
+
+Main ..> gui : carica FinestraPrincipale.fxml
+Main ..> javafx
+gui ..> servizi
+gui ..> modello
+gui ..> javafx
+servizi ..> archivio
+servizi ..> modello
+servizi ..> eccezioni
+archivio ..> modello
+archivio ..> jackson
+@enduml

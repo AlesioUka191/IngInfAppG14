@@ -1,0 +1,226 @@
+@startuml classi
+!pragma layout smetana
+title Diagramma delle classi - Prenotazione Aule (Gruppo 14)
+hide empty members
+skinparam classAttributeIconSize 0
+
+package modello {
+  class Aula {
+    - codice : String
+    - nome : String
+    - edificio : String
+    - piano : int
+    - capienza : int
+    - agibile : boolean
+    + Aula()
+    + Aula(codice : String, nome : String, edificio : String, piano : int, capienza : int)
+    + getCodice() : String
+    + getNome() : String
+    + setNome(nome : String)
+    + getEdificio() : String
+    + setEdificio(edificio : String)
+    + getPiano() : int
+    + setPiano(piano : int)
+    + getCapienza() : int
+    + setCapienza(capienza : int)
+    + isAgibile() : boolean
+    + setAgibile(agibile : boolean)
+  }
+  class Docente {
+    - email : String
+    - nome : String
+    - cognome : String
+    + Docente()
+    + Docente(email : String, nome : String, cognome : String)
+    + getEmail() : String
+    + getNome() : String
+    + setNome(nome : String)
+    + getCognome() : String
+    + setCognome(cognome : String)
+  }
+  class Prenotazione {
+    - id : String
+    - codiceAula : String
+    - emailDocente : String
+    - tipo : TipoAttivita
+    - nomeAttivita : String
+    - data : LocalDate
+    - inizio : LocalTime
+    - fine : LocalTime
+    - idSerie : String
+    + Prenotazione()
+    + Prenotazione(codiceAula : String, emailDocente : String, tipo : TipoAttivita, nomeAttivita : String, data : LocalDate, inizio : LocalTime, fine : LocalTime)
+    + getId() : String
+    + getCodiceAula() : String
+    + setCodiceAula(codiceAula : String)
+    + getEmailDocente() : String
+    + getTipo() : TipoAttivita
+    + getNomeAttivita() : String
+    + getData() : LocalDate
+    + getInizio() : LocalTime
+    + getFine() : LocalTime
+    + getIdSerie() : String
+    + setIdSerie(idSerie : String)
+  }
+  enum TipoAttivita {
+    LEZIONE
+    ESAME
+    SEMINARIO
+    LABORATORIO
+    ALTRO
+  }
+}
+
+package archivio {
+  class Archivio {
+    - aule : List<Aula>
+    - docenti : List<Docente>
+    - prenotazioni : List<Prenotazione>
+    + Archivio()
+    + getAula() : List<Aula>
+    + getDocenti() : List<Docente>
+    + getPrenotazioni() : List<Prenotazione>
+    + trovaAula(codice : String) : Aula
+    + trovaDocente(email : String) : Docente
+    + trovaPrenotazione(id : String) : Prenotazione
+  }
+  class ArchivioFile {
+    - percorso : Path
+    - percorsoBackup : Path
+    - percorsoDanneggiato : Path
+    - mapper : ObjectMapper
+    - fileEraDanneggiato : boolean
+    + ArchivioFile(percorso : Path)
+    + carica() : Archivio
+    + salva(archivio : Archivio) <<throws IOException>>
+    + fileEraDanneggiato() : boolean
+  }
+}
+
+package servizi {
+  class ServizioAule {
+    - archivio : Archivio
+    - file : ArchivioFile
+    + ServizioAule(archivio : Archivio, file : ArchivioFile)
+    + inserisci(a : Aula) <<throws DatiNonValidiException>>
+    + modifica(a : Aula) <<throws DatiNonValidiException>>
+    + cancella(codice : String)
+    + elenco() : List<Aula>
+    + cerca(testo : String) : List<Aula>
+    + cercaPerCapienza(minima : int) : List<Aula>
+    + setAgibile(codice : String, agibile : boolean)
+  }
+  class ServizioDocenti {
+    - archivio : Archivio
+    - file : ArchivioFile
+    + ServizioDocenti(archivio : Archivio, file : ArchivioFile)
+    + inserisci(d : Docente) <<throws DatiNonValidiException>>
+    + modifica(d : Docente) <<throws DatiNonValidiException>>
+    + cancella(email : String)
+    + elenco() : List<Docente>
+    + cerca(testo : String) : List<Docente>
+  }
+  class ServizioPrenotazioni {
+    - {static} PRIMA_ORA : LocalTime
+    - {static} ULTIMA_ORA : LocalTime
+    - archivio : Archivio
+    - file : ArchivioFile
+    - controllo : ControlloSovrapposizioni
+    + ServizioPrenotazioni(archivio : Archivio, file : ArchivioFile, controllo : ControlloSovrapposizioni)
+    + inserisci(p : Prenotazione) <<throws DatiNonValidiException, ConflittoException>>
+    + inserisciSerie(prima : Prenotazione, termine : LocalDate) : int <<throws DatiNonValidiException, ConflittoException>>
+    + cambiaAula(id : String, nuovaAula : String) <<throws DatiNonValidiException, ConflittoException>>
+    + cancella(id : String)
+    + cancellaSerie(idSerie : String)
+    + cercaAuleLibere(data : LocalDate, inizio : LocalTime, fine : LocalTime) : List<Aula>
+    + elenca(filtroAula : String, filtroDocente : String) : List<Prenotazione>
+  }
+  class ControlloSovrapposizioni {
+    - archivio : Archivio
+    + ControlloSovrapposizioni(archivio : Archivio)
+    + verifica(p : Prenotazione, soloAula : boolean) : Conflitto
+    - siSovrappongono(a : Prenotazione, b : Prenotazione) : boolean
+  }
+  class Conflitto {
+    - sullAula : boolean
+    - prenotazione : Prenotazione
+    + Conflitto(sullAula : boolean, p : Prenotazione)
+    + isSullAula() : boolean
+    + getPrenotazione() : Prenotazione
+  }
+}
+
+package eccezioni {
+  class DatiNonValidiException {
+    + DatiNonValidiException(messaggio : String)
+  }
+  class ConflittoException {
+    + ConflittoException(messaggio : String)
+  }
+}
+
+package gui {
+  class FinestraPrincipale {
+    + initServizi(servizioAule : ServizioAule, servizioDocenti : ServizioDocenti, servizioPrenotazioni : ServizioPrenotazioni)
+  }
+  class PannelloAule {
+    - servizioAule : ServizioAule
+    + initialize()
+    + setServizio(servizioAule : ServizioAule)
+  }
+  class PannelloDocenti {
+    - servizioDocenti : ServizioDocenti
+    + initialize()
+    + setServizio(servizioDocenti : ServizioDocenti)
+  }
+  class PannelloPrenotazioni {
+    - servizioPrenotazioni : ServizioPrenotazioni
+    - servizioAule : ServizioAule
+    - servizioDocenti : ServizioDocenti
+    + initialize()
+    + setServizio(servizioPrenotazioni : ServizioPrenotazioni, servizioAule : ServizioAule, servizioDocenti : ServizioDocenti)
+  }
+}
+
+class Main {
+  + start(stage : Stage) <<throws Exception>>
+  + {static} main(args : String[])
+}
+
+' composizione: Archivio possiede le tre liste
+Archivio *-- "0..*" Aula : aule
+Archivio *-- "0..*" Docente : docenti
+Archivio *-- "0..*" Prenotazione : prenotazioni
+Prenotazione --> "1" TipoAttivita : tipo
+Conflitto --> "1" Prenotazione : prenotazione
+
+' dipendenze dei servizi
+ServizioAule --> Archivio
+ServizioAule --> ArchivioFile
+ServizioDocenti --> Archivio
+ServizioDocenti --> ArchivioFile
+ServizioPrenotazioni --> Archivio
+ServizioPrenotazioni --> ArchivioFile
+ServizioPrenotazioni --> ControlloSovrapposizioni
+ControlloSovrapposizioni --> Archivio
+ControlloSovrapposizioni ..> Conflitto : <<create>>
+ArchivioFile ..> Archivio : legge / scrive JSON
+
+' eccezioni lanciate
+ServizioAule ..> DatiNonValidiException : <<throws>>
+ServizioDocenti ..> DatiNonValidiException : <<throws>>
+ServizioPrenotazioni ..> DatiNonValidiException : <<throws>>
+ServizioPrenotazioni ..> ConflittoException : <<throws>>
+
+' gui -> servizi
+FinestraPrincipale *-- PannelloAule
+FinestraPrincipale *-- PannelloDocenti
+FinestraPrincipale *-- PannelloPrenotazioni
+PannelloAule --> ServizioAule
+PannelloDocenti --> ServizioDocenti
+PannelloPrenotazioni --> ServizioPrenotazioni
+PannelloPrenotazioni --> ServizioAule
+PannelloPrenotazioni --> ServizioDocenti
+
+Main ..> FinestraPrincipale : carica FinestraPrincipale.fxml
+@enduml
