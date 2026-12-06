@@ -30,7 +30,7 @@ public class Archivio {
     public Archivio(){
         aule = new ArrayList<>();
         docenti = new ArrayList<>();
-        //prenotazioni = new ArrayList<>();
+        prenotazioni = new ArrayList<>();
     }
 
     /**
@@ -57,8 +57,11 @@ public class Archivio {
      * @return l'aula trovata, oppure null se non esiste o se il codice è null
      */
     public Aula trovaAula( String codice ) {
+        if( codice == null ) {
+            return null;
+        }
         for( Aula a : aule ){
-            if( a.getCodice().equals( codice ) ) {
+            if( codice.equalsIgnoreCase( a.getCodice() ) ) {
                 return a;
             }
         }
