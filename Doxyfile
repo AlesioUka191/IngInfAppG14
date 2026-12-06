@@ -1,0 +1,16 @@
+# Doxyfile - Prenotazione Aule, Gruppo 14
+# Genera la documentazione con: doxygen Doxyfile
+# I valori non indicati restano quelli predefiniti di Doxygen.
+
+PROJECT_NAME           = "Prenotazione Aule - Gruppo 14"
+OUTPUT_DIRECTORY       = docs/doxygen
+OUTPUT_LANGUAGE        = Italian
+INPUT                  = src/main/java
+INPUT_ENCODING         = UTF-8
+RECURSIVE              = YES
+FILE_PATTERNS          = *.java
+OPTIMIZE_OUTPUT_JAVA   = YES
+EXTRACT_PRIVATE        = NO
+WARN_IF_UNDOCUMENTED   = YES
+GENERATE_HTML          = YES
+GENERATE_LATEX         = NO
