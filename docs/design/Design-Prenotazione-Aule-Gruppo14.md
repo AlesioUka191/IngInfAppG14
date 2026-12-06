@@ -3,7 +3,7 @@
 Progetto: Prenotazione Aule - Gruppo 14
 Versione: 0.1 (bozza)
 Data di consegna: 07/12/2026
-Documento dei requisiti di riferimento: SRS v1.7 (`docs/requisiti/`)
+Documento dei requisiti di riferimento: SRS v2.0.2 (`docs/requisiti/`)
 
 ## Chi scrive cosa
 
@@ -156,7 +156,31 @@ Le schede Docenti e Prenotazioni hanno la stessa struttura (ricerca o filtri in 
 ## 5. Tracciabilità
 
 Dopo il design va aggiornata la tabella di tracciabilità dell'SRS, colonna "Componenti (package/classi/metodi)".
-Se i requisiti cambiano rispetto alla v1.7, aggiornare e ricaricare l'SRS.
+Se i requisiti cambiano rispetto alla v2.0.2, aggiornare e ricaricare l'SRS.
+
+Collegamento tra i casi d'uso dell'SRS e le classi/metodi che li realizzano (ricavato dal codice; i nomi dei package sono relativi a `it.unisa.g14`):
+
+| Caso d'uso | Componenti (package/classi/metodi) |
+|---|---|
+| UC1.1 Inserire un'aula | `servizi.ServizioAule.inserisci`, `modello.Aula(codice, nome, edificio, piano, capienza)`, `gui.PannelloAule.onInserisci` |
+| UC1.2 Modificare un'aula | `servizi.ServizioAule.modifica`, `servizi.ServizioAule.setAgibile`, `gui.PannelloAule.onModifica` |
+| UC1.3 Cancellare un'aula | `servizi.ServizioAule.cancella`, `gui.PannelloAule.onCancella` |
+| UC1.4 Visualizzare l'elenco delle aule | `servizi.ServizioAule.elenco`, `gui.PannelloAule.onMostraTutte` |
+| UC1.5 Cercare un'aula | `servizi.ServizioAule.cerca`, `servizi.ServizioAule.cercaPerCapienza`, `gui.PannelloAule.onCerca` |
+| UC2.1 Inserire un docente | `servizi.ServizioDocenti.inserisci`, `gui.PannelloDocenti.onInserisci` |
+| UC2.2 Modificare un docente | `servizi.ServizioDocenti.modifica`, `gui.PannelloDocenti.onModifica` |
+| UC2.3 Cancellare un docente | `servizi.ServizioDocenti.cancella`, `gui.PannelloDocenti.onCancella` |
+| UC2.4 Visualizzare l'elenco dei docenti | `servizi.ServizioDocenti.elenco`, `gui.PannelloDocenti.onMostraTutti` |
+| UC2.5 Cercare un docente | `servizi.ServizioDocenti.cerca`, `gui.PannelloDocenti.onCerca` |
+| UC3.1 Inserire una prenotazione singola | `servizi.ServizioPrenotazioni.inserisci`, `gui.PannelloPrenotazioni.onInserisci` |
+| UC3.2 Inserire una prenotazione ricorrente | `servizi.ServizioPrenotazioni.inserisciSerie`, `modello.Prenotazione.setIdSerie`, `gui.PannelloPrenotazioni.onInserisci` |
+| UC3.3 Verificare le sovrapposizioni | `servizi.ControlloSovrapposizioni.verifica`, `servizi.ControlloSovrapposizioni.siSovrappongono`, `servizi.Conflitto`, `eccezioni.ConflittoException` |
+| UC3.4 Cercare le aule disponibili | `servizi.ServizioPrenotazioni.cercaAuleLibere`, `gui.PannelloPrenotazioni.onAuleLibere` |
+| UC3.5 Visualizzare le prenotazioni | `servizi.ServizioPrenotazioni.elenca`, `gui.PannelloPrenotazioni.onMostraTutte` |
+| UC3.6 Cancellare una prenotazione | `servizi.ServizioPrenotazioni.cancella`, `gui.PannelloPrenotazioni.onCancella` |
+| UC3.7 Cancellare una serie ricorrente | `servizi.ServizioPrenotazioni.cancellaSerie`, `gui.PannelloPrenotazioni.onCancellaSerie` |
+| UC3.8 Cambiare l'aula di una prenotazione | `servizi.ServizioPrenotazioni.cambiaAula`, `servizi.ControlloSovrapposizioni.verifica` (con `soloAula = true`), `modello.Prenotazione.setCodiceAula`, `gui.PannelloPrenotazioni.onCambiaAula` |
+| UC4.1 Avviare l'applicazione | `Main.start`, `archivio.ArchivioFile.carica`, `archivio.ArchivioFile.fileEraDanneggiato`, `archivio.Archivio()` |
 
 ## 6. Cambiamenti rispetto ai requisiti
 

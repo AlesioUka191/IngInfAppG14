@@ -16,6 +16,7 @@ import java.nio.file.StandardCopyOption;
  * - archivio.json: i dati correnti;
  * - archivio.json.bak: copia dello stato precedente, fatta prima di ogni salvataggio (NF1.6);
  * - archivio.danneggiato: il file che non si è riusciti a leggere, rinominato per non perderlo (NF1.5).
+ * @author Alesio Uka
  */
 
 public class ArchivioFile {
@@ -45,7 +46,7 @@ public class ArchivioFile {
     private boolean fileEraDanneggiato;
 
     /**
-     * @param percorso il file dei dati, per esempio Path.of( "archivio.jsom" )
+     * @param percorso il file dei dati, per esempio Path.of( "archivio.json" )
      * @brief Prepara la lettura e la scrittura dell'archivio nel file indicato.
      */
     public ArchivioFile(Path percorso) {
@@ -56,7 +57,7 @@ public class ArchivioFile {
                 .registerModule(new JavaTimeModule())                         //LocalDate e LocalTime
                 .disable(SerializationFeature.WRITE_DATES_AS_TIMESTAMPS)      //date come "2026-12-09", ora come "09:00"
                 .enable(SerializationFeature.INDENT_OUTPUT)                   //file leggibile a mano
-                .disable(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES);  //campi in più nel file: ignoranti
+                .disable(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES);  //campi in più nel file: ignorati
 
     }
 

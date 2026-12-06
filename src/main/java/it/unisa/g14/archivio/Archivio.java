@@ -11,6 +11,7 @@ import java.util.List;
  *
  * È l'unica fonte dei dati del programma: i servizi leggono e modificano
  * queste liste, ArchivioFile le salva e le carica dal file JSON.
+ * @author Alesio Uka
  */
 public class Archivio {
     /** Tutte le aule inserite */
