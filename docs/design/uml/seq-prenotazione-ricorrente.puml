@@ -1,0 +1,58 @@
+@startuml seq-prenotazione-ricorrente
+!pragma layout smetana
+title Inserire una prenotazione ricorrente (UC3.2) - tutto o niente
+autonumber
+
+actor Gestore
+participant ":PannelloPrenotazioni" as PP
+participant ":ServizioPrenotazioni" as SP
+participant ":ControlloSovrapposizioni" as CS
+participant ":Archivio" as A
+participant ":ArchivioFile" as AF
+
+Gestore -> PP : compila i campi, spunta "Ripeti ogni settimana",\nsceglie la data termine, preme "Inserisci"
+activate PP
+PP -> PP : onInserisci()
+PP -> SP : inserisciSerie(prima, termine)
+activate SP
+
+SP -> SP : controlla i dati (ED3.1-ED3.4)
+opt dati non validi o termine non dopo la prima data
+  SP --> PP : throw DatiNonValidiException
+  PP --> Gestore : messaggio di errore
+end
+
+== Fase 1: controllo di tutte le date (nessuna modifica) ==
+loop per ogni data da prima.getData() a termine, ogni 7 giorni
+  SP -> SP : occorrenza = new Prenotazione(...)
+  SP -> CS : verifica(occorrenza, false)
+  activate CS
+  CS --> SP : Conflitto oppure null
+  deactivate CS
+  opt Conflitto != null
+    SP -> SP : aggiunge la data all'elenco dei conflitti
+  end
+end
+
+alt almeno una data in conflitto (A5, FI3.5)
+  SP --> PP : throw ConflittoException(elenco di tutte le date)
+  PP --> Gestore : mostra le date in conflitto\n(nessuna occorrenza salvata)
+else nessun conflitto
+  == Fase 2: salvataggio di tutte le occorrenze ==
+  SP -> SP : idSerie = nuovo identificativo
+  loop per ogni occorrenza
+    SP -> SP : occorrenza.setIdSerie(idSerie)
+    SP -> A : getPrenotazioni().add(occorrenza)
+  end
+  SP -> AF : salva(archivio)
+  alt IOException
+    SP -> A : getPrenotazioni().removeAll(occorrenze)
+    SP --> PP : errore di salvataggio (memoria e file restano uguali)
+  else salvataggio riuscito
+    SP --> PP : numero di occorrenze create
+    PP --> Gestore : conferma e tabella aggiornata
+  end
+end
+deactivate SP
+deactivate PP
+@enduml

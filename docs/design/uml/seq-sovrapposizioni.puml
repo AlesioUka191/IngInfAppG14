@@ -1,0 +1,55 @@
+@startuml seq-sovrapposizioni
+!pragma layout smetana
+title Verificare le sovrapposizioni (UC3.3)
+autonumber
+
+participant ":ServizioPrenotazioni" as SP
+participant ":ControlloSovrapposizioni" as CS
+participant ":Archivio" as A
+participant "altra:Prenotazione" as P
+
+SP -> CS : verifica(p, soloAula)
+activate CS
+CS -> A : getPrenotazioni()
+A --> CS : prenotazioni
+
+== 1. Controllo sull'aula (FI3.3) ==
+loop per ogni altra in prenotazioni
+  CS -> P : getId()
+  opt altra.getId() == p.getId()
+    CS -> CS : salta (cambio aula, UC3.8)
+  end
+  CS -> P : getCodiceAula()
+  opt stessa aula
+    CS -> CS : siSovrappongono(p, altra)
+    note right
+      stessa data
+      e inizioA < fineB
+      e inizioB < fineA
+      (09-11 e 11-13 NON si sovrappongono)
+    end note
+    opt true
+      CS -> CS : new Conflitto(true, altra)
+      CS --> SP : Conflitto sull'aula
+    end
+  end
+end
+
+== 2. Controllo sul docente (FI3.4), solo se soloAula == false ==
+opt soloAula == false
+  loop per ogni altra in prenotazioni (esclusa p)
+    CS -> P : getEmailDocente()
+    opt stesso docente e siSovrappongono(p, altra)
+      CS -> CS : new Conflitto(false, altra)
+      CS --> SP : Conflitto sul docente
+    end
+  end
+end
+
+CS --> SP : null (nessun conflitto)
+deactivate CS
+
+opt Conflitto != null
+  SP -> SP : throw ConflittoException(messaggio)
+end
+@enduml

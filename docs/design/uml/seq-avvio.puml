@@ -1,0 +1,55 @@
+@startuml seq-avvio
+!pragma layout smetana
+title Avviare l'applicazione (UC4.1)
+autonumber
+
+participant ":Main" as Main
+participant ":ArchivioFile" as AF
+participant ":Archivio" as A
+participant ":ControlloSovrapposizioni" as CS
+participant ":ServizioAule" as SA
+participant ":ServizioDocenti" as SD
+participant ":ServizioPrenotazioni" as SP
+participant ":FXMLLoader" as FX
+participant ":FinestraPrincipale" as FP
+
+note over Main
+  Sequenza prevista dalle firme dei metodi.
+  Oggi Main.start carica solo FinestraPrincipale.fxml:
+  la creazione di archivio e servizi va aggiunta entro il 14/12.
+end note
+
+[-> Main : start(stage)
+Main -> AF ** : new ArchivioFile(Path.of("archivio.json"))
+Main -> AF : carica()
+alt file assente (NF1.4)
+  AF -> A ** : new Archivio()
+else file leggibile (NF1.3)
+  AF -> A ** : mapper.readValue(file, Archivio.class)
+else file danneggiato (NF1.5)
+  AF -> AF : rinomina in archivio.danneggiato
+  AF -> A ** : new Archivio()
+end
+AF --> Main : archivio
+
+Main -> AF : fileEraDanneggiato()
+AF --> Main : true / false
+
+Main -> CS ** : new ControlloSovrapposizioni(archivio)
+Main -> SA ** : new ServizioAule(archivio, file)
+Main -> SD ** : new ServizioDocenti(archivio, file)
+Main -> SP ** : new ServizioPrenotazioni(archivio, file, controllo)
+
+Main -> FX ** : new FXMLLoader(FinestraPrincipale.fxml)
+Main -> FX : load()
+FX -> FP ** : crea controller e pannelli
+FX --> Main : radice della scena
+Main -> FX : getController()
+FX --> Main : finestra
+Main -> FP : initServizi(servizioAule, servizioDocenti, servizioPrenotazioni)
+FP -> FP : pannelli.setServizio(...)
+Main -> Main : stage.setScene(...), stage.show()
+opt fileEraDanneggiato() == true
+  Main -> Main : mostra avviso al Gestore
+end
+@enduml
