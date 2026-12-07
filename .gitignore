@@ -3,3 +3,6 @@ out/
 .idea/
 *.iml
 docs/doxygen/
+archivio.json
+archivio.json.*
+archivio.danneggiato

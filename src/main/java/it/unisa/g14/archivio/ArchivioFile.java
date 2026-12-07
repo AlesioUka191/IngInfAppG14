@@ -55,7 +55,7 @@ public class ArchivioFile {
         this.percorsoDanneggiato = percorso.resolveSibling("archivio.danneggiato");
         this.mapper = new ObjectMapper()
                 .registerModule(new JavaTimeModule())                         //LocalDate e LocalTime
-                .disable(SerializationFeature.WRITE_DATES_AS_TIMESTAMPS)      //date come "2026-12-09", ora come "09:00"
+                .disable(SerializationFeature.WRITE_DATES_AS_TIMESTAMPS)      //date come "2026-12-09", ora come "09:00:00"
                 .enable(SerializationFeature.INDENT_OUTPUT)                   //file leggibile a mano
                 .disable(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES);  //campi in più nel file: ignorati
 

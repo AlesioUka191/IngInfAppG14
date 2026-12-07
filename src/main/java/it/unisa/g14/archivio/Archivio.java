@@ -44,7 +44,7 @@ public class Archivio {
      * @brief Restituisce la lista delle aule
      * @return la lista delle aule, modificabile dai servizi
      */
-    public List<Aula> getAula() { return aule; }
+    public List<Aula> getAule() { return aule; }
 
     /**
      * @brief Restituisce la lista delle prenotazioni.
