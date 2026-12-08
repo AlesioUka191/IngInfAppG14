@@ -12,7 +12,7 @@ public class DocenteTest {
     /** @brief Il costruttore salva e-mail, nome e cognome. */
     @Test
     void costruttoreImpostaICampi() {
-        Docente d = new Docente();
+        Docente d = new Docente( "v.zampoli@unisa.it", "Vittorio", "Zampoli" );
 
         assertEquals( "v.zampoli@unisa.it", d.getEmail() );
         assertEquals( "Vittorio", d.getNome() );
