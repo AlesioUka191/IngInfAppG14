@@ -56,7 +56,9 @@ public class Docente{
      * @param cognome nuovo cognome.
      */
     public void setCognome(String cognome){this.cognome=cognome;}
-    
-    
 
+
+    public void setCognomme() {
+        
+    }
 }
