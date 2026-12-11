@@ -35,8 +35,8 @@ public class Main extends Application {
      */
     @Override
     public void start( Stage stage ) throws Exception {
-        // 1. dati: file -> archivio in memoria (NF1.3, NF1.4, NF1.5)
-        ArchivioFile file = new ArchivioFile(Path.of(NOME_FILE));
+        // 1. dati: file -> archivio in memoria (NF1.3, NF1.4, NF1.5); al primo avvio le aule del campus
+        ArchivioFile file = new ArchivioFile(Path.of(NOME_FILE), "aule-unisa.json");
         Archivio archivio = file.carica();
 
         // 2. logica: i servizi condividono lo stesso archivio e lo stesso file

@@ -5,6 +5,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.SerializationFeature;
 import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
 import java.io.IOException;
+import java.io.InputStream;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.StandardCopyOption;
@@ -46,11 +47,30 @@ public class ArchivioFile {
     private boolean fileEraDanneggiato;
 
     /**
+     * Nome della risorsa con l'archivio da usare al primo avvio (es. "aule-unisa.json"), oppure null.
+     * Si cerca nello stesso package di questa classe, quindi anche dentro il file .jar.
+     */
+    private final String risorsaIniziale;
+
+    /**
      * @param percorso il file dei dati, per esempio Path.of( "archivio.json" )
      * @brief Prepara la lettura e la scrittura dell'archivio nel file indicato.
      */
     public ArchivioFile(Path percorso) {
+        this(percorso, null);
+    }
+
+    /**
+     * @brief Come il costruttore con un solo parametro, ma al primo avvio parte da un archivio iniziale.
+     *
+     * Se il file dei dati non esiste ancora, carica() restituisce l'archivio letto dalla risorsa
+     * indicata (per esempio le aule del campus) invece di un archivio vuoto.
+     * @param percorso il file dei dati, per esempio Path.of( "archivio.json" )
+     * @param risorsaIniziale nome della risorsa JSON nel package archivio, oppure null per partire vuoti
+     */
+    public ArchivioFile(Path percorso, String risorsaIniziale) {
         this.percorso = percorso;
+        this.risorsaIniziale = risorsaIniziale;
         this.percorsoBackup = percorso.resolveSibling(percorso.getFileName() + ".bak");
         this.percorsoDanneggiato = percorso.resolveSibling("archivio.danneggiato");
         this.mapper = new ObjectMapper()
@@ -65,7 +85,8 @@ public class ArchivioFile {
      * @brief Carica l'archivio all'avvio (UC4.1).
      *
      * - File presente e leggibile: restituisce i dati letti (NF1.3).
-     * - File assente: restituisce un archivio vuoto (NF1.4).
+     * - File assente: restituisce un archivio vuoto (NF1.4), oppure l'archivio iniziale se nel
+     *   costruttore è stata indicata una risorsa (al primo avvio ci sono già le aule del campus).
      * - File danneggiato: lo rinomina in archivio.danneggiato e restituisce un archivio vuoto (NF1.5);
      *   dopo la chiamata fileEraDanneggiato() restituisce true, così la grafica può avvisare il Gestore.
      *
@@ -74,7 +95,7 @@ public class ArchivioFile {
     public Archivio carica() {
         fileEraDanneggiato = false;
         if( !Files.exists( percorso ) ) {
-            return new Archivio();
+            return archivioIniziale();
         }
         try {
             return mapper.readValue( percorso.toFile(), Archivio.class );
@@ -85,6 +106,24 @@ public class ArchivioFile {
             } catch( IOException ignorata ) {
                 // se non si riesce nemmeno a rinominarlo, si parte comunque con un archivio vuoto
             }
+            return new Archivio();
+        }
+    }
+
+    /**
+     * @brief Legge l'archivio iniziale dalla risorsa indicata nel costruttore.
+     * @return l'archivio iniziale, oppure un archivio vuoto se non c'è la risorsa o non si riesce a leggerla
+     */
+    private Archivio archivioIniziale() {
+        if( risorsaIniziale == null ) {
+            return new Archivio();
+        }
+        try( InputStream dati = ArchivioFile.class.getResourceAsStream( risorsaIniziale ) ) {
+            if( dati == null ) {
+                return new Archivio();
+            }
+            return mapper.readValue( dati, Archivio.class );
+        } catch( IOException e ) {
             return new Archivio();
         }
     }

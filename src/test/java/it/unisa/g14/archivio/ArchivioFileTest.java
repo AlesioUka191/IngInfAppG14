@@ -144,4 +144,38 @@ class ArchivioFileTest {
 
         assertThrows( IOException.class, () -> file.salva( new Archivio() ) );
     }
+
+    /** @brief Primo avvio con le aule del campus: senza file si parte dalle aule di Fisciano. */
+    @Test
+    void fileAssenteConRisorsaInizialeCaricaLeAule() {
+        ArchivioFile file = new ArchivioFile( cartella.resolve( "archivio.json" ), "aule-unisa.json" );
+
+        Archivio a = file.carica();
+
+        assertEquals( 202, a.getAule().size() );
+        assertNotNull( a.trovaAula( "B2PTE017" ) );
+        assertTrue( a.getDocenti().isEmpty() );
+        assertTrue( a.getPrenotazioni().isEmpty() );
+        assertFalse( file.fileEraDanneggiato() );
+    }
+
+    /** @brief Se il file esiste, le aule iniziali non si usano: restano i dati del Gestore. */
+    @Test
+    void fileEsistenteIgnoraLaRisorsaIniziale() throws IOException {
+        Path percorso = cartella.resolve( "archivio.json" );
+        new ArchivioFile( percorso ).salva( archivioDiProva() );
+
+        Archivio a = new ArchivioFile( percorso, "aule-unisa.json" ).carica();
+
+        assertEquals( 1, a.getAule().size() );
+        assertEquals( "Aula Magna", a.trovaAula( "A1" ).getNome() );
+    }
+
+    /** @brief Risorsa che non esiste: si parte con un archivio vuoto, senza errori. */
+    @Test
+    void risorsaInesistenteDaArchivioVuoto() {
+        ArchivioFile file = new ArchivioFile( cartella.resolve( "archivio.json" ), "non-esiste.json" );
+
+        assertTrue( file.carica().getAule().isEmpty() );
+    }
 }
