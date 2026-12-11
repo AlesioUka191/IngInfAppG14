@@ -5,9 +5,9 @@ import it.unisa.g14.archivio.ArchivioFile;
 import it.unisa.g14.eccezioni.DatiNonValidiException;
 import it.unisa.g14.eccezioni.SalvataggioException;
 import it.unisa.g14.modello.Docente;
+import it.unisa.g14.modello.Prenotazione;
 import java.io.IOException;
 import java.util.ArrayList;
-import java.util.Comparator;
 import java.util.List;
 
 /**
@@ -42,11 +42,11 @@ public class ServizioDocenti {
             throw new DatiNonValidiException("Esiste già un docente con e-mail: " + d.getEmail());
         }
 
-        archivio.getDocenti().add(d);
+        archivio.aggiungiDocente(d);
         try {
             file.salva(archivio);
         } catch (IOException e) {
-            archivio.getDocenti().remove(d);
+            archivio.rimuoviDocente(d);
             throw new SalvataggioException("Errore durante il salvataggio del docente su file.");
         }
     }
@@ -81,7 +81,7 @@ public class ServizioDocenti {
     }
 
     /**
-     * @brief Cancella un docente data la sua email e salva su file.
+     * @brief Cancella un docente data la sua email, insieme alle sue prenotazioni, e salva su file.
      * @param email l'email univoca del docente da eliminare
      * @throws SalvataggioException se il salvataggio su file non riesce
      */
@@ -95,11 +95,24 @@ public class ServizioDocenti {
             return;
         }
 
-        archivio.getDocenti().remove(daRimuovere);
+        // senza il docente le sue prenotazioni non hanno senso: si cancellano anche quelle
+        List<Prenotazione> prenotazioniRimosse = new ArrayList<>();
+        for (Prenotazione p : archivio.getPrenotazioni()) {
+            if (p.getEmailDocente() != null && p.getEmailDocente().equalsIgnoreCase(email.trim())) {
+                prenotazioniRimosse.add(p);
+            }
+        }
+        for (Prenotazione p : prenotazioniRimosse) {
+            archivio.rimuoviPrenotazione(p);
+        }
+        archivio.rimuoviDocente(daRimuovere);
         try {
             file.salva(archivio);
         } catch (IOException e) {
-            archivio.getDocenti().add(daRimuovere);
+            archivio.aggiungiDocente(daRimuovere);
+            for (Prenotazione p : prenotazioniRimosse) {
+                archivio.aggiungiPrenotazione(p);
+            }
             throw new SalvataggioException("Errore durante il salvataggio dopo la cancellazione del docente.");
         }
     }
@@ -109,9 +122,15 @@ public class ServizioDocenti {
      * @return lista ordinata di tutti i docenti
      */
     public List<Docente> elenco() {
-        List<Docente> ordinati = new ArrayList<>(archivio.getDocenti());
-        ordinati.sort(Comparator.comparing(Docente::getCognome, String.CASE_INSENSITIVE_ORDER)
-                .thenComparing(Docente::getNome, String.CASE_INSENSITIVE_ORDER));
+        List<Docente> ordinati = archivio.getDocenti(); // è già una copia, ordinarla non tocca l'archivio
+        // Comparator scritto come lambda: prima il cognome, a parità di cognome il nome
+        ordinati.sort((d1, d2) -> {
+            int confronto = d1.getCognome().compareToIgnoreCase(d2.getCognome());
+            if (confronto != 0) {
+                return confronto;
+            }
+            return d1.getNome().compareToIgnoreCase(d2.getNome());
+        });
         return ordinati;
     }
 

@@ -38,9 +38,9 @@ class ArchivioTest {
         prenotazione = new Prenotazione( "A1", "v.zampoli@unisa.it", TipoAttivita.LEZIONE,
                 "Analisi 2", LocalDate.now().plusDays( 7 ),
                 LocalTime.of( 9, 0 ), LocalTime.of( 11, 0 ) );
-        archivio.getAule().add( aula );
-        archivio.getDocenti().add( docente );
-        archivio.getPrenotazioni().add( prenotazione );
+        archivio.aggiungiAula( aula );
+        archivio.aggiungiDocente( docente );
+        archivio.aggiungiPrenotazione( prenotazione );
     }
 
     /** @brief Un archivio nuovo ha le tre liste vuote, non null */
@@ -56,14 +56,32 @@ class ArchivioTest {
         assertTrue( nuovo.getPrenotazioni().isEmpty() );
     }
 
-    /** @brief I getter restituiscono sempre la stessa lista, modificabile dai servizi. */
+    /** @brief I getter restituiscono una copia: modificarla non cambia l'archivio (information hiding). */
     @Test
-    void leListeSonoModificabili() {
-        assertSame( archivio.getAule(), archivio.getAule() );
-
+    void iGetterRestituisconoUnaCopia() {
         archivio.getAule().add( new Aula( "B2", "Aula B2", "F2", 1, 50 ) );
+        archivio.getDocenti().clear();
+        archivio.getPrenotazioni().clear();
 
+        assertEquals( 1, archivio.getAule().size() );
+        assertEquals( 1, archivio.getDocenti().size() );
+        assertEquals( 1, archivio.getPrenotazioni().size() );
+    }
+
+    /** @brief aggiungi... e rimuovi... cambiano davvero l'archivio. */
+    @Test
+    void aggiungiERimuoviModificanoLArchivio() {
+        Aula b2 = new Aula( "B2", "Aula B2", "F2", 1, 50 );
+
+        archivio.aggiungiAula( b2 );
         assertEquals( 2, archivio.getAule().size() );
+
+        archivio.rimuoviAula( b2 );
+        archivio.rimuoviDocente( docente );
+        archivio.rimuoviPrenotazione( prenotazione );
+        assertEquals( 1, archivio.getAule().size() );
+        assertTrue( archivio.getDocenti().isEmpty() );
+        assertTrue( archivio.getPrenotazioni().isEmpty() );
     }
 
     /** @brief trovaAula non distingue maiuscole e minuscole (A10). */

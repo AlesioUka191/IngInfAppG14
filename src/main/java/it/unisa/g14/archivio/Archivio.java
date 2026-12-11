@@ -9,8 +9,9 @@ import java.util.List;
 /**
  * @brief Le tre liste dei dati in memoria: aule, docenti e prenotazioni.
  *
- * È l'unica fonte dei dati del programma: i servizi leggono e modificano
- * queste liste, ArchivioFile le salva e le carica dal file JSON.
+ * È l'unica fonte dei dati del programma. Le liste sono private (information hiding):
+ * i getter restituiscono una copia, e si aggiunge o toglie un elemento solo con i
+ * metodi aggiungi.../rimuovi... ArchivioFile salva e carica l'archivio dal file JSON.
  * @author Alesio Uka
  */
 public class Archivio {
@@ -35,22 +36,58 @@ public class Archivio {
     }
 
     /**
-     * @brief Restituisce la lista dei docenti.
-     * @return la lista dei docenti, modificabile dai servizi
+     * @brief Restituisce i docenti.
+     * @return una copia della lista: modificarla non cambia l'archivio
      */
-    public List<Docente> getDocenti() { return docenti; }
+    public List<Docente> getDocenti() { return new ArrayList<>(docenti); }
 
     /**
-     * @brief Restituisce la lista delle aule
-     * @return la lista delle aule, modificabile dai servizi
+     * @brief Restituisce le aule.
+     * @return una copia della lista: modificarla non cambia l'archivio
      */
-    public List<Aula> getAule() { return aule; }
+    public List<Aula> getAule() { return new ArrayList<>(aule); }
 
     /**
-     * @brief Restituisce la lista delle prenotazioni.
-     * @return la lista delle prenotazioni, modificabile dai servizi
+     * @brief Restituisce le prenotazioni.
+     * @return una copia della lista: modificarla non cambia l'archivio
      */
-    public List<Prenotazione> getPrenotazioni() { return prenotazioni; }
+    public List<Prenotazione> getPrenotazioni() { return new ArrayList<>(prenotazioni); }
+
+    /**
+     * @brief Aggiunge un'aula all'archivio.
+     * @param a l'aula da aggiungere (i controlli li fa ServizioAule)
+     */
+    public void aggiungiAula(Aula a) { aule.add(a); }
+
+    /**
+     * @brief Toglie un'aula dall'archivio.
+     * @param a l'aula da togliere
+     */
+    public void rimuoviAula(Aula a) { aule.remove(a); }
+
+    /**
+     * @brief Aggiunge un docente all'archivio.
+     * @param d il docente da aggiungere (i controlli li fa ServizioDocenti)
+     */
+    public void aggiungiDocente(Docente d) { docenti.add(d); }
+
+    /**
+     * @brief Toglie un docente dall'archivio.
+     * @param d il docente da togliere
+     */
+    public void rimuoviDocente(Docente d) { docenti.remove(d); }
+
+    /**
+     * @brief Aggiunge una prenotazione all'archivio.
+     * @param p la prenotazione da aggiungere (i controlli li fa ServizioPrenotazioni)
+     */
+    public void aggiungiPrenotazione(Prenotazione p) { prenotazioni.add(p); }
+
+    /**
+     * @brief Toglie una prenotazione dall'archivio.
+     * @param p la prenotazione da togliere
+     */
+    public void rimuoviPrenotazione(Prenotazione p) { prenotazioni.remove(p); }
 
     /**
      * @brief Cerca un'aula per codice, senza distinguere maiuscole e minuscole (A10).

@@ -33,7 +33,7 @@ public class ControlloSovrapposizioni {
     /**
      * @brief Cerca il primo conflitto: prima sull'aula, poi sul docente (FI3.3, FI3.4).
      *
-     * Come funzionera' (da implementare entro il 14/12):
+     * Come funziona:
      * 1. scorre le prenotazioni salvate nell'archivio;
      * 2. salta quella con lo stesso id di p (serve nel cambio aula, UC3.8,
      *    dove p e' gia' salvata e non deve risultare in conflitto con se stessa);
@@ -49,7 +49,44 @@ public class ControlloSovrapposizioni {
      * @return il conflitto trovato, oppure null se non ce n'e'
      */
     public Conflitto verifica(Prenotazione p, boolean soloAula) {
-        return null; // da implementare entro il 14/12
+        // primo giro: l'aula (ha la precedenza sul docente)
+        for (Prenotazione altra : archivio.getPrenotazioni()) {
+            if (!stessaPrenotazione(p, altra) && stessoTesto(p.getCodiceAula(), altra.getCodiceAula())
+                    && siSovrappongono(p, altra)) {
+                return new Conflitto(true, altra);
+            }
+        }
+        if (soloAula) {
+            return null;
+        }
+        // secondo giro: il docente
+        for (Prenotazione altra : archivio.getPrenotazioni()) {
+            if (!stessaPrenotazione(p, altra) && stessoTesto(p.getEmailDocente(), altra.getEmailDocente())
+                    && siSovrappongono(p, altra)) {
+                return new Conflitto(false, altra);
+            }
+        }
+        return null;
+    }
+
+    /**
+     * @brief Dice se due riferimenti indicano la stessa prenotazione (stesso id).
+     * @param a la prima prenotazione
+     * @param b la seconda prenotazione
+     * @return true se hanno lo stesso id
+     */
+    private boolean stessaPrenotazione(Prenotazione a, Prenotazione b) {
+        return a.getId() != null && a.getId().equals(b.getId());
+    }
+
+    /**
+     * @brief Confronta due codici o e-mail senza distinguere maiuscole e minuscole.
+     * @param a il primo testo
+     * @param b il secondo testo
+     * @return true se sono uguali e non null
+     */
+    private boolean stessoTesto(String a, String b) {
+        return a != null && a.equalsIgnoreCase(b);
     }
 
     /**
@@ -70,6 +107,9 @@ public class ControlloSovrapposizioni {
      * @return true se le due fasce orarie si sovrappongono nello stesso giorno
      */
     private boolean siSovrappongono(Prenotazione a, Prenotazione b) {
-        return false; // da implementare entro il 14/12
+        if (a.getData() == null || !a.getData().equals(b.getData())) {
+            return false;
+        }
+        return a.getInizio().isBefore(b.getFine()) && b.getInizio().isBefore(a.getFine());
     }
 }

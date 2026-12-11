@@ -42,11 +42,11 @@ public class ServizioAule {
             throw new DatiNonValidiException("Esiste già un'aula con codice: " + a.getCodice());
         }
 
-        archivio.getAule().add(a);
+        archivio.aggiungiAula(a);
         try {
             file.salva(archivio);
         } catch (IOException e) {
-            archivio.getAule().remove(a);
+            archivio.rimuoviAula(a);
             throw new SalvataggioException("Errore durante il salvataggio dell'aula su file.");
         }
     }
@@ -111,14 +111,18 @@ public class ServizioAule {
             }
         }
 
-        archivio.getPrenotazioni().removeAll(prenotazioniRimosse);
-        archivio.getAule().remove(daRimuovere);
+        for (Prenotazione p : prenotazioniRimosse) {
+            archivio.rimuoviPrenotazione(p);
+        }
+        archivio.rimuoviAula(daRimuovere);
 
         try {
             file.salva(archivio);
         } catch (IOException e) {
-            archivio.getAule().add(daRimuovere);
-            archivio.getPrenotazioni().addAll(prenotazioniRimosse);
+            archivio.aggiungiAula(daRimuovere);
+            for (Prenotazione p : prenotazioniRimosse) {
+                archivio.aggiungiPrenotazione(p);
+            }
             throw new SalvataggioException("Errore durante il salvataggio dopo la cancellazione dell'aula.");
         }
     }
@@ -128,7 +132,7 @@ public class ServizioAule {
      * @return lista di tutte le aule
      */
     public List<Aula> elenco() {
-        return new ArrayList<>(archivio.getAule());
+        return archivio.getAule(); // è già una copia
     }
 
     /**

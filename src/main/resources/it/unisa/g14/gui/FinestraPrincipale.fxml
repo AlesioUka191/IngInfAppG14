@@ -17,7 +17,7 @@
         <fx:include fx:id="pannelloDocenti" source="PannelloDocenti.fxml" />
       </content>
     </Tab>
-    <Tab closable="false" text="Prenotazioni">
+    <Tab fx:id="schedaPrenotazioni" closable="false" text="Prenotazioni" onSelectionChanged="#onSchedaPrenotazioni">
       <content>
         <fx:include fx:id="pannelloPrenotazioni" source="PannelloPrenotazioni.fxml" />
       </content>

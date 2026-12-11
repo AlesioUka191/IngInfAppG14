@@ -16,7 +16,6 @@ import java.time.LocalDate;
 import java.time.LocalTime;
 import java.util.List;
 import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
@@ -123,7 +122,7 @@ class ServizioDocentiTest {
     @Test
     void modificaSeIlSalvataggioFallisceRipristinaIDati() throws Exception {
         Docente originale = new Docente( "v.zampoli@unisa.it", "Vittorio", "Zampoli" );
-        archivio.getDocenti().add( originale );
+        archivio.aggiungiDocente( originale );
         ServizioDocenti s = servizioCheNonSalva();
 
         assertThrows( SalvataggioException.class,
@@ -181,11 +180,10 @@ class ServizioDocentiTest {
     }
 
     /** @brief Cancellando un docente spariscono anche le sue prenotazioni (decisione 2). */
-    @Disabled( "Da attivare quando ServizioDocenti.cancella toglie anche le prenotazioni del docente" )
     @Test
     void cancellaTogliAncheLePrenotazioniDelDocente() throws Exception {
         servizio.inserisci( new Docente( "v.zampoli@unisa.it", "Vittorio", "Zampoli" ) );
-        archivio.getPrenotazioni().add( new Prenotazione( "A1", "v.zampoli@unisa.it", TipoAttivita.LEZIONE,
+        archivio.aggiungiPrenotazione( new Prenotazione( "A1", "v.zampoli@unisa.it", TipoAttivita.LEZIONE,
                 "Analisi 2", LocalDate.now().plusDays( 7 ), LocalTime.of( 9, 0 ), LocalTime.of( 11, 0 ) ) );
 
         servizio.cancella( "v.zampoli@unisa.it" );

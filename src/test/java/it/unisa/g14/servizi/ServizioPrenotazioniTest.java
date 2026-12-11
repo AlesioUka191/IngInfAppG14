@@ -6,17 +6,19 @@ import it.unisa.g14.archivio.Archivio;
 import it.unisa.g14.archivio.ArchivioFile;
 import it.unisa.g14.eccezioni.ConflittoException;
 import it.unisa.g14.eccezioni.DatiNonValidiException;
+import it.unisa.g14.eccezioni.SalvataggioException;
 import it.unisa.g14.modello.Aula;
 import it.unisa.g14.modello.Docente;
 import it.unisa.g14.modello.Prenotazione;
 import it.unisa.g14.modello.TipoAttivita;
+import java.io.IOException;
+import java.nio.file.Files;
 import java.nio.file.Path;
 import java.time.LocalDate;
 import java.time.LocalTime;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
@@ -24,7 +26,6 @@ import org.junit.jupiter.api.io.TempDir;
  * @brief Test di ServizioPrenotazioni: singole, serie "tutto o niente", cambio aula, cancellazione, aule libere (UC3.1-UC3.8).
  * @author Alesio Uka
  */
-@Disabled( "Da attivare quando ServizioPrenotazioni è implementato" )
 class ServizioPrenotazioniTest {
 
     /** Cartella vuota creata da JUnit per ogni test. */
@@ -61,13 +62,13 @@ class ServizioPrenotazioniTest {
     @BeforeEach
     void prepara() {
         archivio = new Archivio();
-        archivio.getAule().add( new Aula( "A1", "Aula Magna", "F3", 0, 200 ) );
-        archivio.getAule().add( new Aula( "B2", "Laboratorio", "F2", 1, 50 ) );
+        archivio.aggiungiAula( new Aula( "A1", "Aula Magna", "F3", 0, 200 ) );
+        archivio.aggiungiAula( new Aula( "B2", "Laboratorio", "F2", 1, 50 ) );
         Aula c3 = new Aula( "C3", "Aula C3", "F1", 2, 100 );
         c3.setAgibile( false );
-        archivio.getAule().add( c3 );
-        archivio.getDocenti().add( new Docente( "v.zampoli@unisa.it", "Vittorio", "Zampoli" ) );
-        archivio.getDocenti().add( new Docente( "m.rossi@unisa.it", "Mario", "Rossi" ) );
+        archivio.aggiungiAula( c3 );
+        archivio.aggiungiDocente( new Docente( "v.zampoli@unisa.it", "Vittorio", "Zampoli" ) );
+        archivio.aggiungiDocente( new Docente( "m.rossi@unisa.it", "Mario", "Rossi" ) );
         servizio = new ServizioPrenotazioni( archivio,
                 new ArchivioFile( cartella.resolve( "archivio.json" ) ),
                 new ControlloSovrapposizioni( archivio ) );
@@ -222,5 +223,85 @@ class ServizioPrenotazioniTest {
 
         assertEquals( 1, servizio.elenca( "A1", null ).size() );
         assertEquals( 2, servizio.elenca( null, null ).size() );
+    }
+
+    /** @brief Crea un servizio sullo stesso archivio, ma con un file che non si può salvare. */
+    private ServizioPrenotazioni servizioCheNonSalva() throws IOException {
+        Path nonUnaCartella = cartella.resolve( "nonUnaCartella" );
+        Files.writeString( nonUnaCartella, "x" );
+        return new ServizioPrenotazioni( archivio,
+                new ArchivioFile( nonUnaCartella.resolve( "archivio.json" ) ),
+                new ControlloSovrapposizioni( archivio ) );
+    }
+
+    /** @brief Se il salvataggio fallisce la prenotazione non resta nell'archivio (NF1.2). */
+    @Test
+    void inserisciSeIlSalvataggioFallisceNonAggiunge() throws Exception {
+        ServizioPrenotazioni s = servizioCheNonSalva();
+
+        assertThrows( SalvataggioException.class,
+                () -> s.inserisci( pren( "A1", "v.zampoli@unisa.it", giorno, 10, 12 ) ) );
+        assertTrue( archivio.getPrenotazioni().isEmpty() );
+    }
+
+    /** @brief Se il salvataggio della serie fallisce non resta nessuna occorrenza (FI3.5). */
+    @Test
+    void inserisciSerieSeIlSalvataggioFallisceNonAggiungeNiente() throws Exception {
+        ServizioPrenotazioni s = servizioCheNonSalva();
+
+        assertThrows( SalvataggioException.class,
+                () -> s.inserisciSerie( pren( "A1", "v.zampoli@unisa.it", giorno, 10, 12 ), giorno.plusWeeks( 3 ) ) );
+        assertTrue( archivio.getPrenotazioni().isEmpty() );
+    }
+
+    /** @brief Se il salvataggio fallisce la prenotazione torna nell'aula di prima (UC3.8, 5a). */
+    @Test
+    void cambiaAulaSeIlSalvataggioFallisceTornaAllAulaDiPrima() throws Exception {
+        Prenotazione p = pren( "A1", "v.zampoli@unisa.it", giorno, 10, 12 );
+        servizio.inserisci( p );
+        ServizioPrenotazioni s = servizioCheNonSalva();
+
+        assertThrows( SalvataggioException.class, () -> s.cambiaAula( p.getId(), "B2" ) );
+        assertEquals( "A1", archivio.trovaPrenotazione( p.getId() ).getCodiceAula() );
+    }
+
+    /** @brief Se il salvataggio fallisce la prenotazione cancellata torna nell'archivio. */
+    @Test
+    void cancellaSeIlSalvataggioFallisceLaPrenotazioneResta() throws Exception {
+        Prenotazione p = pren( "A1", "v.zampoli@unisa.it", giorno, 10, 12 );
+        servizio.inserisci( p );
+        ServizioPrenotazioni s = servizioCheNonSalva();
+
+        assertThrows( SalvataggioException.class, () -> s.cancella( p.getId() ) );
+        assertNotNull( archivio.trovaPrenotazione( p.getId() ) );
+    }
+
+    /** @brief Una prenotazione in una data passata viene rifiutata (ED3.3). */
+    @Test
+    void inserisciNelPassatoVieneRifiutata() {
+        assertThrows( DatiNonValidiException.class,
+                () -> servizio.inserisci( pren( "A1", "v.zampoli@unisa.it", LocalDate.now().minusDays( 1 ), 10, 12 ) ) );
+    }
+
+    /** @brief Un'aula non agibile non si può prenotare (FI1.9). */
+    @Test
+    void inserisciInAulaNonAgibileVieneRifiutata() {
+        assertThrows( DatiNonValidiException.class,
+                () -> servizio.inserisci( pren( "C3", "v.zampoli@unisa.it", giorno, 10, 12 ) ) );
+    }
+
+    /** @brief elenca ordina per data e ora di inizio (FI3.7). */
+    @Test
+    void elencaOrdinaPerDataEOra() throws Exception {
+        servizio.inserisci( pren( "A1", "v.zampoli@unisa.it", giorno.plusDays( 1 ), 9, 10 ) );
+        servizio.inserisci( pren( "A1", "v.zampoli@unisa.it", giorno, 14, 15 ) );
+        servizio.inserisci( pren( "B2", "m.rossi@unisa.it", giorno, 9, 10 ) );
+
+        List<Prenotazione> elenco = servizio.elenca( null, null );
+
+        assertEquals( LocalTime.of( 9, 0 ), elenco.get( 0 ).getInizio() );
+        assertEquals( giorno, elenco.get( 0 ).getData() );
+        assertEquals( LocalTime.of( 14, 0 ), elenco.get( 1 ).getInizio() );
+        assertEquals( giorno.plusDays( 1 ), elenco.get( 2 ).getData() );
     }
 }

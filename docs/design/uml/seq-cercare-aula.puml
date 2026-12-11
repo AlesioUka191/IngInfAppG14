@@ -14,7 +14,7 @@ PA -> PA : onCerca()
 alt e' indicato un testo
   PA -> SA : cerca(testo)
   activate SA
-  SA -> A : getAula()
+  SA -> A : getAule() (copia della lista)
   A --> SA : aule
   SA -> SA : tiene le aule con codice o nome\nche contengono il testo
   SA --> PA : List<Aula>
@@ -22,7 +22,7 @@ alt e' indicato un testo
 else e' indicata solo la capienza minima
   PA -> SA : cercaPerCapienza(minima)
   activate SA
-  SA -> A : getAula()
+  SA -> A : getAule() (copia della lista)
   A --> SA : aule
   SA -> SA : tiene le aule con capienza >= minima
   SA --> PA : List<Aula>

@@ -101,6 +101,41 @@ public class Aula {
     *@param agibile agibile o no.
     */
     public void setAgibile(boolean agibile){this.agibile=agibile;}
-    
-    
+
+    /**
+    *@brief due aule sono uguali se hanno lo stesso codice (maiuscole e minuscole non contano).
+    *@param obj l'oggetto da confrontare.
+    *@return true se obj è un'aula con lo stesso codice.
+    */
+    @Override
+    public boolean equals(Object obj){
+        if(this == obj)
+            return true;
+        if(!(obj instanceof Aula))
+            return false;
+        Aula other = (Aula) obj;
+        if(codice == null)
+            return other.codice == null;
+        return codice.equalsIgnoreCase(other.codice);
+    }
+
+    /**
+    *@brief coerente con equals: aule con lo stesso codice hanno lo stesso hashCode.
+    *@return l'hashCode del codice in minuscolo.
+    */
+    @Override
+    public int hashCode(){
+        if(codice == null)
+            return 0;
+        return codice.toLowerCase().hashCode();
+    }
+
+    /**
+    *@brief testo mostrato nelle ComboBox della GUI, ad esempio "A1 - Aula Magna".
+    *@return codice e nome dell'aula.
+    */
+    @Override
+    public String toString(){
+        return codice + " - " + nome;
+    }
 }
