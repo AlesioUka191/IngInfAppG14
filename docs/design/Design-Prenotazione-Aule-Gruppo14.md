@@ -67,7 +67,7 @@ Per ogni classe: responsabilità, attributi principali, metodi pubblici, collega
 | `Prenotazione` | modello | Aula (codice) e docente (e-mail) prenotati, tipo e nome dell'attività, data, ora di inizio e fine, `idSerie` per le serie ricorrenti; id generato con UUID; `equals`/`hashCode` sull'id. | ED3.1, ED3.5, UC3.8 |
 | `TipoAttivita` | modello | Enum dei tipi di attività: `LEZIONE`, `ESAME`, `SEMINARIO`, `LABORATORIO`, `ALTRO`. | ED3.1 |
 | `Archivio` | archivio | Contiene le liste di aule, docenti e prenotazioni. I getter restituiscono una copia della lista; si aggiunge o toglie un elemento solo con `aggiungiAula`/`rimuoviAula`, `aggiungiDocente`/`rimuoviDocente`, `aggiungiPrenotazione`/`rimuoviPrenotazione`. Cerca per chiave (`trovaAula`, `trovaDocente`, `trovaPrenotazione`) senza distinguere maiuscole e minuscole. | A10 |
-| `ArchivioFile` | archivio | Carica e salva l'archivio nel file JSON (`carica`, `salva`); copia `.bak` prima di salvare; rinomina il file danneggiato e lo segnala (`fileEraDanneggiato`). | UC4.1, NF1.1–NF1.6 |
+| `ArchivioFile` | archivio | Carica e salva l'archivio nel file JSON (`carica`, `salva`); copia `.bak` prima di salvare; rinomina il file danneggiato e lo segnala (`fileEraDanneggiato`); se il file manca, parte dalle aule del campus (risorsa `aule-unisa.json`, vedi `docs/aule-unisa.md`). | UC4.1, NF1.1–NF1.6 |
 | `ServizioAule` | servizi | Inserimento, modifica, cancellazione, elenco, ricerca per testo e per capienza delle aule; stato di agibilità. | UC1, FI1.1, FI1.3 |
 | `ServizioDocenti` | servizi | Inserimento, modifica, cancellazione (con le prenotazioni del docente), elenco ordinato per cognome e nome, ricerca dei docenti. | UC2, FI2.4, A10 |
 | `ServizioPrenotazioni` | servizi | Inserimento singolo e ricorrente "tutto o niente", cambio aula, cancellazione singola e della serie, ricerca delle aule libere, elenco con filtri. Come `idSerie` usa l'id della prima occorrenza. | UC3.1–UC3.8 |
@@ -121,7 +121,7 @@ Un diagramma di sequenza per le interazioni più significative, con un breve com
 
 ![Avviare l'applicazione](img/seq-avvio.png)
 
-`Main` crea `ArchivioFile` e chiama `carica()`, che restituisce l'archivio letto dal file oppure un archivio vuoto se il file manca o è danneggiato; poi crea `ControlloSovrapposizioni` e i tre servizi sullo stesso archivio e li passa a `FinestraPrincipale.initServizi`.
+`Main` crea `ArchivioFile` e chiama `carica()`, che restituisce l'archivio letto dal file; se il file manca restituisce le 202 aule del campus di Fisciano (risorsa `aule-unisa.json` nel jar), se è danneggiato un archivio vuoto; poi crea `ControlloSovrapposizioni` e i tre servizi sullo stesso archivio e li passa a `FinestraPrincipale.initServizi`.
 Se il file era danneggiato, dopo aver aperto la finestra mostra un avviso al Gestore. Avviando il `.jar` si parte da `Avvio.main`, che chiama `Main.main`. Sorgente: `uml/seq-avvio.puml`.
 
 ### 3.2 Cercare un'aula (UC1.5)

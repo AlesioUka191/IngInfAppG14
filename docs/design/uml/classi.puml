@@ -110,9 +110,12 @@ package archivio {
     - percorsoDanneggiato : Path
     - mapper : ObjectMapper
     - fileEraDanneggiato : boolean
+    - risorsaIniziale : String
     + ArchivioFile(percorso : Path)
+    + ArchivioFile(percorso : Path, risorsaIniziale : String)
     + carica() : Archivio
     + salva(archivio : Archivio) <<throws IOException>>
+    - archivioIniziale() : Archivio
     + fileEraDanneggiato() : boolean
   }
 }
