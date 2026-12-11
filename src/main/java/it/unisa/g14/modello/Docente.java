@@ -57,8 +57,40 @@ public class Docente{
      */
     public void setCognome(String cognome){this.cognome=cognome;}
 
+    /**
+     * @brief due docenti sono uguali se hanno la stessa email (maiuscole e minuscole non contano).
+     * @param obj l'oggetto da confrontare.
+     * @return true se obj è un docente con la stessa email.
+     */
+    @Override
+    public boolean equals(Object obj){
+        if(this == obj)
+            return true;
+        if(!(obj instanceof Docente))
+            return false;
+        Docente other = (Docente) obj;
+        if(email == null)
+            return other.email == null;
+        return email.equalsIgnoreCase(other.email);
+    }
 
-    public void setCognomme() {
-        
+    /**
+     * @brief coerente con equals: docenti con la stessa email hanno lo stesso hashCode.
+     * @return l'hashCode dell'email in minuscolo.
+     */
+    @Override
+    public int hashCode(){
+        if(email == null)
+            return 0;
+        return email.toLowerCase().hashCode();
+    }
+
+    /**
+     * @brief testo mostrato nelle ComboBox della GUI, ad esempio "Rossi Mario".
+     * @return cognome e nome del docente.
+     */
+    @Override
+    public String toString(){
+        return cognome + " " + nome;
     }
 }

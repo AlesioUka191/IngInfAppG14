@@ -13,9 +13,6 @@ package it.unisa.g14.eccezioni;
  */
 public class ConflittoException extends Exception {
 
-    /** Versione per la serializzazione Java, richiesta dalle classi Exception. */
-    private static final long serialVersionUID = 1L;
-
     /**
      * @brief Crea l'eccezione con il messaggio da mostrare all'utente.
      *

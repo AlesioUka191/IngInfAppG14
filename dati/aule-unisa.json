@@ -1,0 +1,1622 @@
+{
+  "aule": [
+    {
+      "codice": "A2-MAGNA",
+      "nome": "Aula Magna",
+      "edificio": "A2",
+      "piano": -1,
+      "capienza": 140,
+      "agibile": true
+    },
+    {
+      "codice": "B-6",
+      "nome": "Aula 6 - Di Rago",
+      "edificio": "B",
+      "piano": 0,
+      "capienza": 90,
+      "agibile": true
+    },
+    {
+      "codice": "B-12",
+      "nome": "Aula 12 - DISPAC",
+      "edificio": "B",
+      "piano": 0,
+      "capienza": 115,
+      "agibile": true
+    },
+    {
+      "codice": "B-13",
+      "nome": "Aula 13",
+      "edificio": "B",
+      "piano": 0,
+      "capienza": 55,
+      "agibile": true
+    },
+    {
+      "codice": "B-16",
+      "nome": "Aula 16",
+      "edificio": "B",
+      "piano": 0,
+      "capienza": 45,
+      "agibile": true
+    },
+    {
+      "codice": "B-17",
+      "nome": "Aula 17",
+      "edificio": "B",
+      "piano": 0,
+      "capienza": 45,
+      "agibile": true
+    },
+    {
+      "codice": "B-18",
+      "nome": "Aula 18",
+      "edificio": "B",
+      "piano": 0,
+      "capienza": 45,
+      "agibile": true
+    },
+    {
+      "codice": "B-CASTELLANO",
+      "nome": "Aula Castellano",
+      "edificio": "B",
+      "piano": 0,
+      "capienza": 45,
+      "agibile": true
+    },
+    {
+      "codice": "B-DECAPRARIS",
+      "nome": "Aula De Capraris",
+      "edificio": "B",
+      "piano": 0,
+      "capienza": 50,
+      "agibile": true
+    },
+    {
+      "codice": "B-MANCINI",
+      "nome": "Aula Mancini",
+      "edificio": "B",
+      "piano": 0,
+      "capienza": 45,
+      "agibile": true
+    },
+    {
+      "codice": "B-PUGLIATTI",
+      "nome": "Aula Pugliatti",
+      "edificio": "B",
+      "piano": 0,
+      "capienza": 45,
+      "agibile": true
+    },
+    {
+      "codice": "B-VOLTERRA",
+      "nome": "Aula Volterra",
+      "edificio": "B",
+      "piano": 0,
+      "capienza": 50,
+      "agibile": true
+    },
+    {
+      "codice": "B1-1",
+      "nome": "Aula 1",
+      "edificio": "B1",
+      "piano": -1,
+      "capienza": 305,
+      "agibile": true
+    },
+    {
+      "codice": "B1-2",
+      "nome": "Aula 2",
+      "edificio": "B1",
+      "piano": 0,
+      "capienza": 310,
+      "agibile": true
+    },
+    {
+      "codice": "B1-3",
+      "nome": "Aula 3",
+      "edificio": "B1",
+      "piano": 0,
+      "capienza": 95,
+      "agibile": true
+    },
+    {
+      "codice": "B1-4",
+      "nome": "Aula 4",
+      "edificio": "B1",
+      "piano": 0,
+      "capienza": 105,
+      "agibile": true
+    },
+    {
+      "codice": "B1-5",
+      "nome": "Aula 5",
+      "edificio": "B1",
+      "piano": 0,
+      "capienza": 105,
+      "agibile": true
+    },
+    {
+      "codice": "B1-19",
+      "nome": "Aula 19",
+      "edificio": "B1",
+      "piano": 1,
+      "capienza": 65,
+      "agibile": true
+    },
+    {
+      "codice": "B1-20",
+      "nome": "Aula 20",
+      "edificio": "B1",
+      "piano": 1,
+      "capienza": 60,
+      "agibile": true
+    },
+    {
+      "codice": "B1-21",
+      "nome": "Aula 21",
+      "edificio": "B1",
+      "piano": 1,
+      "capienza": 60,
+      "agibile": true
+    },
+    {
+      "codice": "B1-A",
+      "nome": "Aula A",
+      "edificio": "B1",
+      "piano": 1,
+      "capienza": 130,
+      "agibile": true
+    },
+    {
+      "codice": "B1-SCARANO",
+      "nome": "Aula Scarano",
+      "edificio": "B1",
+      "piano": 1,
+      "capienza": 65,
+      "agibile": true
+    },
+    {
+      "codice": "B1-SCOCOZZA",
+      "nome": "Aula Scocozza",
+      "edificio": "B1",
+      "piano": 1,
+      "capienza": 45,
+      "agibile": true
+    },
+    {
+      "codice": "B2PTE017",
+      "nome": "Aula B2PTE017",
+      "edificio": "B2",
+      "piano": 0,
+      "capienza": 50,
+      "agibile": true
+    },
+    {
+      "codice": "B2PTE021",
+      "nome": "Aula B2PTE021",
+      "edificio": "B2",
+      "piano": 0,
+      "capienza": 85,
+      "agibile": true
+    },
+    {
+      "codice": "B2PTE026",
+      "nome": "Aula B2PTE026",
+      "edificio": "B2",
+      "piano": 0,
+      "capienza": 80,
+      "agibile": true
+    },
+    {
+      "codice": "B2PTE027",
+      "nome": "Aula B2PTE027",
+      "edificio": "B2",
+      "piano": 0,
+      "capienza": 105,
+      "agibile": true
+    },
+    {
+      "codice": "B2P01005",
+      "nome": "Aula B2P01005",
+      "edificio": "B2",
+      "piano": 1,
+      "capienza": 80,
+      "agibile": true
+    },
+    {
+      "codice": "B2P01008",
+      "nome": "Aula B2P01008",
+      "edificio": "B2",
+      "piano": 1,
+      "capienza": 90,
+      "agibile": true
+    },
+    {
+      "codice": "B2P01036",
+      "nome": "Aula B2P01036",
+      "edificio": "B2",
+      "piano": 1,
+      "capienza": 35,
+      "agibile": true
+    },
+    {
+      "codice": "B2P01040",
+      "nome": "Aula B2P01040",
+      "edificio": "B2",
+      "piano": 1,
+      "capienza": 60,
+      "agibile": true
+    },
+    {
+      "codice": "C-1",
+      "nome": "Aula 1 - SCIENZE DELLA FORMAZIONE",
+      "edificio": "C",
+      "piano": 0,
+      "capienza": 105,
+      "agibile": true
+    },
+    {
+      "codice": "C-2",
+      "nome": "Aula 2",
+      "edificio": "C",
+      "piano": 0,
+      "capienza": 45,
+      "agibile": true
+    },
+    {
+      "codice": "C-23",
+      "nome": "Aula 2/3",
+      "edificio": "C",
+      "piano": 0,
+      "capienza": 105,
+      "agibile": true
+    },
+    {
+      "codice": "C-4",
+      "nome": "Aula 4 - ECONOMIA",
+      "edificio": "C",
+      "piano": 0,
+      "capienza": 100,
+      "agibile": true
+    },
+    {
+      "codice": "C-4-P0",
+      "nome": "Aula 4 - SCIENZE DELLA FORMAZIONE",
+      "edificio": "C",
+      "piano": 0,
+      "capienza": 100,
+      "agibile": true
+    },
+    {
+      "codice": "C-56",
+      "nome": "Aula 5/6",
+      "edificio": "C",
+      "piano": 0,
+      "capienza": 100,
+      "agibile": true
+    },
+    {
+      "codice": "C-7",
+      "nome": "Aula 7 - ECONOMIA",
+      "edificio": "C",
+      "piano": 0,
+      "capienza": 45,
+      "agibile": true
+    },
+    {
+      "codice": "C-7-P0",
+      "nome": "Aula 7 - SF",
+      "edificio": "C",
+      "piano": 0,
+      "capienza": 40,
+      "agibile": true
+    },
+    {
+      "codice": "C-8",
+      "nome": "Aula 8 - ECONOMIA",
+      "edificio": "C",
+      "piano": 0,
+      "capienza": 45,
+      "agibile": true
+    },
+    {
+      "codice": "C-8-P0",
+      "nome": "Aula 8 - SF",
+      "edificio": "C",
+      "piano": 0,
+      "capienza": 40,
+      "agibile": true
+    },
+    {
+      "codice": "C-9",
+      "nome": "Aula 9",
+      "edificio": "C",
+      "piano": 0,
+      "capienza": 45,
+      "agibile": true
+    },
+    {
+      "codice": "C-10",
+      "nome": "Aula 10",
+      "edificio": "C",
+      "piano": 0,
+      "capienza": 40,
+      "agibile": true
+    },
+    {
+      "codice": "C-11",
+      "nome": "Aula 11",
+      "edificio": "C",
+      "piano": 0,
+      "capienza": 45,
+      "agibile": true
+    },
+    {
+      "codice": "C-11DISPAC",
+      "nome": "Aula 11 DISPAC",
+      "edificio": "C",
+      "piano": 0,
+      "capienza": 40,
+      "agibile": true
+    },
+    {
+      "codice": "C-12",
+      "nome": "Aula 12",
+      "edificio": "C",
+      "piano": 0,
+      "capienza": 40,
+      "agibile": true
+    },
+    {
+      "codice": "C-13",
+      "nome": "Aula 13",
+      "edificio": "C",
+      "piano": 0,
+      "capienza": 45,
+      "agibile": true
+    },
+    {
+      "codice": "C-14",
+      "nome": "Aula 14",
+      "edificio": "C",
+      "piano": 0,
+      "capienza": 45,
+      "agibile": true
+    },
+    {
+      "codice": "C-SSC1",
+      "nome": "Aula SSC 1",
+      "edificio": "C",
+      "piano": 0,
+      "capienza": 45,
+      "agibile": true
+    },
+    {
+      "codice": "C-SSC3",
+      "nome": "Aula SSC 3",
+      "edificio": "C",
+      "piano": 0,
+      "capienza": 50,
+      "agibile": true
+    },
+    {
+      "codice": "C-SSC4",
+      "nome": "Aula SSC 4",
+      "edificio": "C",
+      "piano": 0,
+      "capienza": 50,
+      "agibile": true
+    },
+    {
+      "codice": "C-SSC5",
+      "nome": "Aula SSC 5",
+      "edificio": "C",
+      "piano": 0,
+      "capienza": 95,
+      "agibile": true
+    },
+    {
+      "codice": "C-SSC67",
+      "nome": "Aula SSC 6/7",
+      "edificio": "C",
+      "piano": 0,
+      "capienza": 95,
+      "agibile": true
+    },
+    {
+      "codice": "C-SSC8",
+      "nome": "Aula SSC 8",
+      "edificio": "C",
+      "piano": 0,
+      "capienza": 40,
+      "agibile": true
+    },
+    {
+      "codice": "C-SSC10",
+      "nome": "Aula SSC 10",
+      "edificio": "C",
+      "piano": 0,
+      "capienza": 40,
+      "agibile": true
+    },
+    {
+      "codice": "C1-DELLELAUREE",
+      "nome": "Aula delle Lauree - Nicola Cilento",
+      "edificio": "C1",
+      "piano": 0,
+      "capienza": 345,
+      "agibile": true
+    },
+    {
+      "codice": "C1-PECORARO",
+      "nome": "Aula Pecoraro",
+      "edificio": "C1",
+      "piano": 0,
+      "capienza": 135,
+      "agibile": true
+    },
+    {
+      "codice": "C2-1",
+      "nome": "Aula 1 - Marrazzo",
+      "edificio": "C2",
+      "piano": 0,
+      "capienza": 290,
+      "agibile": true
+    },
+    {
+      "codice": "C2-5",
+      "nome": "Aula 5 - Pugliese",
+      "edificio": "C2",
+      "piano": 0,
+      "capienza": 100,
+      "agibile": true
+    },
+    {
+      "codice": "C2-6",
+      "nome": "Aula 6",
+      "edificio": "C2",
+      "piano": 0,
+      "capienza": 90,
+      "agibile": true
+    },
+    {
+      "codice": "D-1",
+      "nome": "Aula 1",
+      "edificio": "D",
+      "piano": 0,
+      "capienza": 105,
+      "agibile": true
+    },
+    {
+      "codice": "D-2",
+      "nome": "Aula 2",
+      "edificio": "D",
+      "piano": 0,
+      "capienza": 140,
+      "agibile": true
+    },
+    {
+      "codice": "D-3",
+      "nome": "Aula 3",
+      "edificio": "D",
+      "piano": 0,
+      "capienza": 60,
+      "agibile": true
+    },
+    {
+      "codice": "D-4",
+      "nome": "Aula 4",
+      "edificio": "D",
+      "piano": 0,
+      "capienza": 105,
+      "agibile": true
+    },
+    {
+      "codice": "D-5",
+      "nome": "Aula 5",
+      "edificio": "D",
+      "piano": 0,
+      "capienza": 50,
+      "agibile": true
+    },
+    {
+      "codice": "D-C11",
+      "nome": "Aula C11",
+      "edificio": "D",
+      "piano": 0,
+      "capienza": 280,
+      "agibile": true
+    },
+    {
+      "codice": "D-EXCENTROSTAMPA",
+      "nome": "Aula Ex Centro Stampa",
+      "edificio": "D",
+      "piano": 0,
+      "capienza": 210,
+      "agibile": true
+    },
+    {
+      "codice": "D-LABA",
+      "nome": "Laboratorio A",
+      "edificio": "D",
+      "piano": 1,
+      "capienza": 135,
+      "agibile": true
+    },
+    {
+      "codice": "D-LABB",
+      "nome": "Laboratorio B",
+      "edificio": "D",
+      "piano": 1,
+      "capienza": 40,
+      "agibile": true
+    },
+    {
+      "codice": "D-LABC",
+      "nome": "Laboratorio C",
+      "edificio": "D",
+      "piano": 1,
+      "capienza": 105,
+      "agibile": true
+    },
+    {
+      "codice": "D-LABD",
+      "nome": "Laboratorio D",
+      "edificio": "D",
+      "piano": 1,
+      "capienza": 60,
+      "agibile": true
+    },
+    {
+      "codice": "D-LABE",
+      "nome": "Laboratorio E",
+      "edificio": "D",
+      "piano": 1,
+      "capienza": 75,
+      "agibile": true
+    },
+    {
+      "codice": "D-LABF",
+      "nome": "Laboratorio F",
+      "edificio": "D",
+      "piano": 1,
+      "capienza": 35,
+      "agibile": true
+    },
+    {
+      "codice": "D-LABG",
+      "nome": "Laboratorio G",
+      "edificio": "D",
+      "piano": 1,
+      "capienza": 100,
+      "agibile": true
+    },
+    {
+      "codice": "D-LABH",
+      "nome": "Laboratorio H",
+      "edificio": "D",
+      "piano": 1,
+      "capienza": 85,
+      "agibile": true
+    },
+    {
+      "codice": "D-LABI",
+      "nome": "Laboratorio I",
+      "edificio": "D",
+      "piano": 1,
+      "capienza": 55,
+      "agibile": true
+    },
+    {
+      "codice": "D-LABL",
+      "nome": "Laboratorio L",
+      "edificio": "D",
+      "piano": 1,
+      "capienza": 40,
+      "agibile": true
+    },
+    {
+      "codice": "D-LABM",
+      "nome": "Laboratorio M",
+      "edificio": "D",
+      "piano": 1,
+      "capienza": 90,
+      "agibile": true
+    },
+    {
+      "codice": "D-LABSPERIMENTAZ",
+      "nome": "Laboratorio Sperimentazione",
+      "edificio": "D",
+      "piano": 1,
+      "capienza": 40,
+      "agibile": true
+    },
+    {
+      "codice": "D1-A",
+      "nome": "Aula A - ECONOMIA",
+      "edificio": "D1",
+      "piano": 0,
+      "capienza": 180,
+      "agibile": true
+    },
+    {
+      "codice": "D1-B",
+      "nome": "Aula B - ECONOMIA",
+      "edificio": "D1",
+      "piano": 0,
+      "capienza": 115,
+      "agibile": true
+    },
+    {
+      "codice": "D1-D",
+      "nome": "Aula D",
+      "edificio": "D1",
+      "piano": 1,
+      "capienza": 100,
+      "agibile": true
+    },
+    {
+      "codice": "D1-INFORMATICA",
+      "nome": "Aula Informatica - DISES",
+      "edificio": "D1",
+      "piano": 1,
+      "capienza": 95,
+      "agibile": true
+    },
+    {
+      "codice": "D2-SP7",
+      "nome": "Aula SP7",
+      "edificio": "D2",
+      "piano": -1,
+      "capienza": 35,
+      "agibile": true
+    },
+    {
+      "codice": "D2-SP8",
+      "nome": "Aula SP8",
+      "edificio": "D2",
+      "piano": -1,
+      "capienza": 35,
+      "agibile": true
+    },
+    {
+      "codice": "D2-SP9",
+      "nome": "Aula SP9",
+      "edificio": "D2",
+      "piano": -1,
+      "capienza": 25,
+      "agibile": true
+    },
+    {
+      "codice": "D2-SPB",
+      "nome": "Aula SPB",
+      "edificio": "D2",
+      "piano": -1,
+      "capienza": 215,
+      "agibile": true
+    },
+    {
+      "codice": "D2-SP3",
+      "nome": "Aula SP3",
+      "edificio": "D2",
+      "piano": 0,
+      "capienza": 120,
+      "agibile": true
+    },
+    {
+      "codice": "D2-SP4",
+      "nome": "Aula SP4",
+      "edificio": "D2",
+      "piano": 0,
+      "capienza": 110,
+      "agibile": true
+    },
+    {
+      "codice": "D2-SP6",
+      "nome": "Aula SP6",
+      "edificio": "D2",
+      "piano": 0,
+      "capienza": 55,
+      "agibile": true
+    },
+    {
+      "codice": "D2-SPA",
+      "nome": "Aula SPA",
+      "edificio": "D2",
+      "piano": 0,
+      "capienza": 320,
+      "agibile": true
+    },
+    {
+      "codice": "D2-LABSP5",
+      "nome": "Laboratorio SP5",
+      "edificio": "D2",
+      "piano": 0,
+      "capienza": 45,
+      "agibile": true
+    },
+    {
+      "codice": "D2-ANGELOSATURNO",
+      "nome": "Aula Angelo Saturno (Ex SP1)",
+      "edificio": "D2",
+      "piano": 1,
+      "capienza": 60,
+      "agibile": true
+    },
+    {
+      "codice": "D2-DELCONSIGLIO",
+      "nome": "Aula del Consiglio - 'Vittorio Foa'",
+      "edificio": "D2",
+      "piano": 1,
+      "capienza": 60,
+      "agibile": true
+    },
+    {
+      "codice": "D2-DELLELAUREE",
+      "nome": "Aula delle Lauree - 'Gabriele De Rosa'",
+      "edificio": "D2",
+      "piano": 1,
+      "capienza": 125,
+      "agibile": true
+    },
+    {
+      "codice": "D2-MULTIMEDIALED2",
+      "nome": "Aula Multimediale D2LAB",
+      "edificio": "D2",
+      "piano": 1,
+      "capienza": 80,
+      "agibile": true
+    },
+    {
+      "codice": "D2-VALDOD",
+      "nome": "Aula Valdo D'Arienzo (Ex SP2)",
+      "edificio": "D2",
+      "piano": 1,
+      "capienza": 50,
+      "agibile": true
+    },
+    {
+      "codice": "D3-6",
+      "nome": "Aula 6",
+      "edificio": "D3",
+      "piano": 0,
+      "capienza": 215,
+      "agibile": true
+    },
+    {
+      "codice": "D3-7",
+      "nome": "Aula 7",
+      "edificio": "D3",
+      "piano": 1,
+      "capienza": 95,
+      "agibile": true
+    },
+    {
+      "codice": "D3-8",
+      "nome": "Aula 8",
+      "edificio": "D3",
+      "piano": 1,
+      "capienza": 110,
+      "agibile": true
+    },
+    {
+      "codice": "D3-9",
+      "nome": "Aula 9",
+      "edificio": "D3",
+      "piano": 1,
+      "capienza": 105,
+      "agibile": true
+    },
+    {
+      "codice": "D3-10",
+      "nome": "Aula 10",
+      "edificio": "D3",
+      "piano": 1,
+      "capienza": 80,
+      "agibile": true
+    },
+    {
+      "codice": "D3-11",
+      "nome": "Aula 11",
+      "edificio": "D3",
+      "piano": 2,
+      "capienza": 100,
+      "agibile": true
+    },
+    {
+      "codice": "D3-12",
+      "nome": "Aula 12",
+      "edificio": "D3",
+      "piano": 2,
+      "capienza": 100,
+      "agibile": true
+    },
+    {
+      "codice": "D3-13",
+      "nome": "Aula 13",
+      "edificio": "D3",
+      "piano": 2,
+      "capienza": 95,
+      "agibile": true
+    },
+    {
+      "codice": "E-21",
+      "nome": "Aula 21",
+      "edificio": "E",
+      "piano": 0,
+      "capienza": 40,
+      "agibile": true
+    },
+    {
+      "codice": "E-22",
+      "nome": "Aula 22",
+      "edificio": "E",
+      "piano": 0,
+      "capienza": 40,
+      "agibile": true
+    },
+    {
+      "codice": "E-23",
+      "nome": "Aula 23",
+      "edificio": "E",
+      "piano": 0,
+      "capienza": 40,
+      "agibile": true
+    },
+    {
+      "codice": "E-24",
+      "nome": "Aula 24",
+      "edificio": "E",
+      "piano": 0,
+      "capienza": 40,
+      "agibile": true
+    },
+    {
+      "codice": "E-LABT25",
+      "nome": "Laboratorio T25 - Informatica di base",
+      "edificio": "E",
+      "piano": 0,
+      "capienza": 85,
+      "agibile": true
+    },
+    {
+      "codice": "E-LABT26",
+      "nome": "Laboratorio T26",
+      "edificio": "E",
+      "piano": 0,
+      "capienza": 95,
+      "agibile": true
+    },
+    {
+      "codice": "E-126",
+      "nome": "Aula 126",
+      "edificio": "E",
+      "piano": 1,
+      "capienza": 85,
+      "agibile": true
+    },
+    {
+      "codice": "E-129",
+      "nome": "Aula 129",
+      "edificio": "E",
+      "piano": 1,
+      "capienza": 80,
+      "agibile": true
+    },
+    {
+      "codice": "E-133",
+      "nome": "Aula 133",
+      "edificio": "E",
+      "piano": 1,
+      "capienza": 30,
+      "agibile": true
+    },
+    {
+      "codice": "E-136",
+      "nome": "Aula 136",
+      "edificio": "E",
+      "piano": 1,
+      "capienza": 30,
+      "agibile": true
+    },
+    {
+      "codice": "E-137",
+      "nome": "Aula 137",
+      "edificio": "E",
+      "piano": 1,
+      "capienza": 65,
+      "agibile": true
+    },
+    {
+      "codice": "E-167",
+      "nome": "Aula 167 - Sala Seminari Graffi",
+      "edificio": "E",
+      "piano": 1,
+      "capienza": 40,
+      "agibile": true
+    },
+    {
+      "codice": "E-MANGRELLA",
+      "nome": "Aula Mangrella - Teledottorato",
+      "edificio": "E",
+      "piano": 1,
+      "capienza": 40,
+      "agibile": true
+    },
+    {
+      "codice": "E-LAB118",
+      "nome": "Laboratorio 118 - Grafica computerizzata",
+      "edificio": "E",
+      "piano": 1,
+      "capienza": 60,
+      "agibile": true
+    },
+    {
+      "codice": "E-LAB152",
+      "nome": "Laboratorio 152 - Software Matematico",
+      "edificio": "E",
+      "piano": 1,
+      "capienza": 70,
+      "agibile": true
+    },
+    {
+      "codice": "E-SALA125",
+      "nome": "Sala 125 'Biblioteca Berardi'",
+      "edificio": "E",
+      "piano": 1,
+      "capienza": 45,
+      "agibile": true
+    },
+    {
+      "codice": "E-SPAZIOPERATTIV",
+      "nome": "Spazio per attività complementari 106",
+      "edificio": "E",
+      "piano": 1,
+      "capienza": 45,
+      "agibile": true
+    },
+    {
+      "codice": "E-SPAZIOPERATTIV-P1",
+      "nome": "Spazio per attività complementari 112",
+      "edificio": "E",
+      "piano": 1,
+      "capienza": 45,
+      "agibile": true
+    },
+    {
+      "codice": "E-SPAZIOPERATTIV-P1-2",
+      "nome": "Spazio per attività complementari 119",
+      "edificio": "E",
+      "piano": 1,
+      "capienza": 30,
+      "agibile": true
+    },
+    {
+      "codice": "E1-DELLELAUREE",
+      "nome": "Aula delle Lauree - V. Cardone",
+      "edificio": "E1",
+      "piano": -1,
+      "capienza": 280,
+      "agibile": true
+    },
+    {
+      "codice": "E1-LABICARO",
+      "nome": "Laboratorio Icaro - ICT",
+      "edificio": "E1",
+      "piano": -1,
+      "capienza": 190,
+      "agibile": true
+    },
+    {
+      "codice": "E1-D",
+      "nome": "Aula D",
+      "edificio": "E1",
+      "piano": 0,
+      "capienza": 90,
+      "agibile": true
+    },
+    {
+      "codice": "E1-E",
+      "nome": "Aula E",
+      "edificio": "E1",
+      "piano": 0,
+      "capienza": 105,
+      "agibile": true
+    },
+    {
+      "codice": "E1-F",
+      "nome": "Aula F",
+      "edificio": "E1",
+      "piano": 0,
+      "capienza": 80,
+      "agibile": true
+    },
+    {
+      "codice": "E1-G",
+      "nome": "Aula G",
+      "edificio": "E1",
+      "piano": 0,
+      "capienza": 85,
+      "agibile": true
+    },
+    {
+      "codice": "E1-O",
+      "nome": "Aula O",
+      "edificio": "E1",
+      "piano": 0,
+      "capienza": 85,
+      "agibile": true
+    },
+    {
+      "codice": "E1-102",
+      "nome": "Aula 102 - CAD",
+      "edificio": "E1",
+      "piano": 1,
+      "capienza": 70,
+      "agibile": true
+    },
+    {
+      "codice": "E1-INFOGRAFICA",
+      "nome": "Aula Infografica",
+      "edificio": "E1",
+      "piano": 1,
+      "capienza": 325,
+      "agibile": true
+    },
+    {
+      "codice": "E1-N",
+      "nome": "Aula N",
+      "edificio": "E1",
+      "piano": 1,
+      "capienza": 75,
+      "agibile": true
+    },
+    {
+      "codice": "E1-LABMODELLI",
+      "nome": "Laboratorio Modelli",
+      "edificio": "E1",
+      "piano": 2,
+      "capienza": 85,
+      "agibile": true
+    },
+    {
+      "codice": "E1-SALA1089C",
+      "nome": "Sala 108/9C",
+      "edificio": "E1",
+      "piano": 2,
+      "capienza": 45,
+      "agibile": true
+    },
+    {
+      "codice": "E1-SALA1099C",
+      "nome": "Sala 109/9C",
+      "edificio": "E1",
+      "piano": 2,
+      "capienza": 45,
+      "agibile": true
+    },
+    {
+      "codice": "E1-SPAZIOPERATTIV",
+      "nome": "Spazio per attività complementari 107",
+      "edificio": "E1",
+      "piano": 2,
+      "capienza": 45,
+      "agibile": true
+    },
+    {
+      "codice": "E2-A",
+      "nome": "Aula A",
+      "edificio": "E2",
+      "piano": 0,
+      "capienza": 125,
+      "agibile": true
+    },
+    {
+      "codice": "E2-B",
+      "nome": "Aula B",
+      "edificio": "E2",
+      "piano": 0,
+      "capienza": 140,
+      "agibile": true
+    },
+    {
+      "codice": "E2-C",
+      "nome": "Aula C",
+      "edificio": "E2",
+      "piano": 0,
+      "capienza": 160,
+      "agibile": true
+    },
+    {
+      "codice": "E2-H",
+      "nome": "Aula H",
+      "edificio": "E2",
+      "piano": 1,
+      "capienza": 150,
+      "agibile": true
+    },
+    {
+      "codice": "E2-I",
+      "nome": "Aula I",
+      "edificio": "E2",
+      "piano": 1,
+      "capienza": 160,
+      "agibile": true
+    },
+    {
+      "codice": "E2-L",
+      "nome": "Aula L",
+      "edificio": "E2",
+      "piano": 1,
+      "capienza": 80,
+      "agibile": true
+    },
+    {
+      "codice": "E2-M",
+      "nome": "Aula M",
+      "edificio": "E2",
+      "piano": 1,
+      "capienza": 80,
+      "agibile": true
+    },
+    {
+      "codice": "F-32",
+      "nome": "Aula 32",
+      "edificio": "F",
+      "piano": 1,
+      "capienza": 55,
+      "agibile": true
+    },
+    {
+      "codice": "F-33",
+      "nome": "Aula 33",
+      "edificio": "F",
+      "piano": 1,
+      "capienza": 110,
+      "agibile": true
+    },
+    {
+      "codice": "F-S1",
+      "nome": "Aula S1",
+      "edificio": "F",
+      "piano": 1,
+      "capienza": 55,
+      "agibile": true
+    },
+    {
+      "codice": "F-S2",
+      "nome": "Aula S2",
+      "edificio": "F",
+      "piano": 1,
+      "capienza": 55,
+      "agibile": true
+    },
+    {
+      "codice": "F-S3",
+      "nome": "Aula S3",
+      "edificio": "F",
+      "piano": 1,
+      "capienza": 60,
+      "agibile": true
+    },
+    {
+      "codice": "F-S4",
+      "nome": "Aula S4",
+      "edificio": "F",
+      "piano": 1,
+      "capienza": 55,
+      "agibile": true
+    },
+    {
+      "codice": "F-S6",
+      "nome": "Aula S6",
+      "edificio": "F",
+      "piano": 1,
+      "capienza": 110,
+      "agibile": true
+    },
+    {
+      "codice": "F-S7",
+      "nome": "Aula S7",
+      "edificio": "F",
+      "piano": 1,
+      "capienza": 25,
+      "agibile": true
+    },
+    {
+      "codice": "F1-1",
+      "nome": "Aula 1",
+      "edificio": "F1",
+      "piano": 0,
+      "capienza": 260,
+      "agibile": true
+    },
+    {
+      "codice": "F1-2",
+      "nome": "Aula 2",
+      "edificio": "F1",
+      "piano": 0,
+      "capienza": 175,
+      "agibile": true
+    },
+    {
+      "codice": "F1-3",
+      "nome": "Aula 3",
+      "edificio": "F1",
+      "piano": 1,
+      "capienza": 60,
+      "agibile": true
+    },
+    {
+      "codice": "F1-4",
+      "nome": "Aula 4",
+      "edificio": "F1",
+      "piano": 1,
+      "capienza": 70,
+      "agibile": true
+    },
+    {
+      "codice": "F1-5",
+      "nome": "Aula 5",
+      "edificio": "F1",
+      "piano": 1,
+      "capienza": 45,
+      "agibile": true
+    },
+    {
+      "codice": "F1-6",
+      "nome": "Aula 6",
+      "edificio": "F1",
+      "piano": 1,
+      "capienza": 45,
+      "agibile": true
+    },
+    {
+      "codice": "F1-7",
+      "nome": "Aula 7",
+      "edificio": "F1",
+      "piano": 1,
+      "capienza": 40,
+      "agibile": true
+    },
+    {
+      "codice": "F1-8",
+      "nome": "Aula 8",
+      "edificio": "F1",
+      "piano": 1,
+      "capienza": 45,
+      "agibile": true
+    },
+    {
+      "codice": "F1-9",
+      "nome": "Aula 9",
+      "edificio": "F1",
+      "piano": 1,
+      "capienza": 30,
+      "agibile": true
+    },
+    {
+      "codice": "F1-10",
+      "nome": "Aula 10",
+      "edificio": "F1",
+      "piano": 2,
+      "capienza": 80,
+      "agibile": true
+    },
+    {
+      "codice": "F1-11",
+      "nome": "Aula 11",
+      "edificio": "F1",
+      "piano": 2,
+      "capienza": 50,
+      "agibile": true
+    },
+    {
+      "codice": "F1-AGR1",
+      "nome": "Aula AGR/1",
+      "edificio": "F1",
+      "piano": 2,
+      "capienza": 90,
+      "agibile": true
+    },
+    {
+      "codice": "F1-AGR2",
+      "nome": "Aula AGR/2",
+      "edificio": "F1",
+      "piano": 2,
+      "capienza": 75,
+      "agibile": true
+    },
+    {
+      "codice": "F2-LABHOPPER",
+      "nome": "Laboratorio Hopper",
+      "edificio": "F2",
+      "piano": -1,
+      "capienza": 215,
+      "agibile": true
+    },
+    {
+      "codice": "F2-LABL11",
+      "nome": "Laboratorio L11",
+      "edificio": "F2",
+      "piano": -1,
+      "capienza": 110,
+      "agibile": true
+    },
+    {
+      "codice": "F2-LABSAMMET",
+      "nome": "Laboratorio Sammet",
+      "edificio": "F2",
+      "piano": -1,
+      "capienza": 220,
+      "agibile": true
+    },
+    {
+      "codice": "F2-F1",
+      "nome": "Aula F1",
+      "edificio": "F2",
+      "piano": 0,
+      "capienza": 105,
+      "agibile": true
+    },
+    {
+      "codice": "F2-F2",
+      "nome": "Aula F2",
+      "edificio": "F2",
+      "piano": 0,
+      "capienza": 105,
+      "agibile": true
+    },
+    {
+      "codice": "F2-F3",
+      "nome": "Aula F3",
+      "edificio": "F2",
+      "piano": 0,
+      "capienza": 85,
+      "agibile": true
+    },
+    {
+      "codice": "F2-F4",
+      "nome": "Aula F4",
+      "edificio": "F2",
+      "piano": 0,
+      "capienza": 125,
+      "agibile": true
+    },
+    {
+      "codice": "F2-F5",
+      "nome": "Aula F5",
+      "edificio": "F2",
+      "piano": 0,
+      "capienza": 145,
+      "agibile": true
+    },
+    {
+      "codice": "F2-F6",
+      "nome": "Aula F6",
+      "edificio": "F2",
+      "piano": 0,
+      "capienza": 85,
+      "agibile": true
+    },
+    {
+      "codice": "F2-F7",
+      "nome": "Aula F7",
+      "edificio": "F2",
+      "piano": 0,
+      "capienza": 105,
+      "agibile": true
+    },
+    {
+      "codice": "F2-F8",
+      "nome": "Aula F8",
+      "edificio": "F2",
+      "piano": 0,
+      "capienza": 185,
+      "agibile": true
+    },
+    {
+      "codice": "F3-P0",
+      "nome": "Aula P0",
+      "edificio": "F3",
+      "piano": -1,
+      "capienza": 40,
+      "agibile": true
+    },
+    {
+      "codice": "F3-P2",
+      "nome": "Aula P2",
+      "edificio": "F3",
+      "piano": -1,
+      "capienza": 135,
+      "agibile": true
+    },
+    {
+      "codice": "F3-P3",
+      "nome": "Aula P3 - Parmenter",
+      "edificio": "F3",
+      "piano": 0,
+      "capienza": 160,
+      "agibile": true
+    },
+    {
+      "codice": "F3-P4",
+      "nome": "Aula P4 - Marinaro",
+      "edificio": "F3",
+      "piano": 0,
+      "capienza": 135,
+      "agibile": true
+    },
+    {
+      "codice": "F3-P5",
+      "nome": "Aula P5 - M. Transirico",
+      "edificio": "F3",
+      "piano": 0,
+      "capienza": 70,
+      "agibile": true
+    },
+    {
+      "codice": "F3-P6",
+      "nome": "Aula P6",
+      "edificio": "F3",
+      "piano": 0,
+      "capienza": 70,
+      "agibile": true
+    },
+    {
+      "codice": "F3-P7",
+      "nome": "Aula P7",
+      "edificio": "F3",
+      "piano": 1,
+      "capienza": 55,
+      "agibile": true
+    },
+    {
+      "codice": "F3-P8",
+      "nome": "Aula P8",
+      "edificio": "F3",
+      "piano": 1,
+      "capienza": 30,
+      "agibile": true
+    },
+    {
+      "codice": "F3-P9",
+      "nome": "Aula P9",
+      "edificio": "F3",
+      "piano": 1,
+      "capienza": 30,
+      "agibile": true
+    },
+    {
+      "codice": "F3-P10",
+      "nome": "Aula P10",
+      "edificio": "F3",
+      "piano": 1,
+      "capienza": 60,
+      "agibile": true
+    },
+    {
+      "codice": "F3-P11",
+      "nome": "Aula P11",
+      "edificio": "F3",
+      "piano": 1,
+      "capienza": 75,
+      "agibile": true
+    },
+    {
+      "codice": "F3-LABP12",
+      "nome": "Laboratorio P12 - Multimediale",
+      "edificio": "F3",
+      "piano": 1,
+      "capienza": 85,
+      "agibile": true
+    },
+    {
+      "codice": "F3-LABP13",
+      "nome": "Laboratorio P13",
+      "edificio": "F3",
+      "piano": 1,
+      "capienza": 110,
+      "agibile": true
+    },
+    {
+      "codice": "F3-P14",
+      "nome": "Aula P14",
+      "edificio": "F3",
+      "piano": 2,
+      "capienza": 20,
+      "agibile": true
+    },
+    {
+      "codice": "F3-P15",
+      "nome": "Aula P15",
+      "edificio": "F3",
+      "piano": 2,
+      "capienza": 20,
+      "agibile": true
+    },
+    {
+      "codice": "F3-P16",
+      "nome": "Aula P16",
+      "edificio": "F3",
+      "piano": 2,
+      "capienza": 25,
+      "agibile": true
+    },
+    {
+      "codice": "F3-P17",
+      "nome": "Aula P17",
+      "edificio": "F3",
+      "piano": 2,
+      "capienza": 35,
+      "agibile": true
+    },
+    {
+      "codice": "F3-P20",
+      "nome": "Aula P20",
+      "edificio": "F3",
+      "piano": 2,
+      "capienza": 35,
+      "agibile": true
+    },
+    {
+      "codice": "F3-P21",
+      "nome": "Aula P21",
+      "edificio": "F3",
+      "piano": 2,
+      "capienza": 35,
+      "agibile": true
+    },
+    {
+      "codice": "F3-P18",
+      "nome": "P18",
+      "edificio": "F3",
+      "piano": 2,
+      "capienza": 25,
+      "agibile": true
+    },
+    {
+      "codice": "F3-P19",
+      "nome": "P19",
+      "edificio": "F3",
+      "piano": 2,
+      "capienza": 35,
+      "agibile": true
+    },
+    {
+      "codice": "F4-PTE013",
+      "nome": "Aula PTE013",
+      "edificio": "F4",
+      "piano": 0,
+      "capienza": 185,
+      "agibile": true
+    },
+    {
+      "codice": "F4-PTE014",
+      "nome": "Aula PTE014",
+      "edificio": "F4",
+      "piano": 0,
+      "capienza": 140,
+      "agibile": true
+    },
+    {
+      "codice": "F4-PTE015",
+      "nome": "Aula PTE015",
+      "edificio": "F4",
+      "piano": 0,
+      "capienza": 165,
+      "agibile": true
+    },
+    {
+      "codice": "F4-P01027",
+      "nome": "Aula P01027",
+      "edificio": "F4",
+      "piano": 1,
+      "capienza": 135,
+      "agibile": true
+    }
+  ],
+  "docenti": [],
+  "prenotazioni": []
+}

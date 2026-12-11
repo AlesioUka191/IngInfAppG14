@@ -143,4 +143,41 @@ public class Prenotazione {
     public void setIdSerie(String idSerie) {
         this.idSerie = idSerie;
     }
+
+    /**
+     * @brief Due prenotazioni sono uguali se hanno lo stesso id.
+     * @param obj l'oggetto da confrontare
+     * @return true se obj è una prenotazione con lo stesso id
+     */
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj)
+            return true;
+        if (!(obj instanceof Prenotazione))
+            return false;
+        Prenotazione other = (Prenotazione) obj;
+        if (id == null)
+            return other.id == null;
+        return id.equals(other.id);
+    }
+
+    /**
+     * @brief Coerente con equals: prenotazioni con lo stesso id hanno lo stesso hashCode.
+     * @return l'hashCode dell'id
+     */
+    @Override
+    public int hashCode() {
+        if (id == null)
+            return 0;
+        return id.hashCode();
+    }
+
+    /**
+     * @brief Descrizione breve, ad esempio "2026-12-14 09:00-11:00 aula A1".
+     * @return data, orario e aula della prenotazione
+     */
+    @Override
+    public String toString() {
+        return data + " " + inizio + "-" + fine + " aula " + codiceAula;
+    }
 }

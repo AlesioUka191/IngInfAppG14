@@ -130,7 +130,7 @@ class ServizioAuleTest {
     @Test
     void modificaSeIlSalvataggioFallisceRipristinaIDati() throws Exception {
         Aula originale = new Aula( "A1", "Aula Magna", "F3", 0, 200 );
-        archivio.getAule().add( originale );
+        archivio.aggiungiAula( originale );
         ServizioAule s = servizioCheNonSalva();
 
         assertThrows( SalvataggioException.class,
@@ -147,8 +147,8 @@ class ServizioAuleTest {
         servizio.inserisci( new Aula( "B2", "Laboratorio", "F2", 1, 30 ) );
         Prenotazione inA1 = prenotazioneIn( "A1" );
         Prenotazione inB2 = prenotazioneIn( "B2" );
-        archivio.getPrenotazioni().add( inA1 );
-        archivio.getPrenotazioni().add( inB2 );
+        archivio.aggiungiPrenotazione( inA1 );
+        archivio.aggiungiPrenotazione( inB2 );
 
         servizio.cancella( "a1" );
 
@@ -172,8 +172,8 @@ class ServizioAuleTest {
     void cancellaSeIlSalvataggioFallisceRipristinaTutto() throws Exception {
         Aula a = new Aula( "A1", "Aula Magna", "F3", 0, 200 );
         Prenotazione p = prenotazioneIn( "A1" );
-        archivio.getAule().add( a );
-        archivio.getPrenotazioni().add( p );
+        archivio.aggiungiAula( a );
+        archivio.aggiungiPrenotazione( p );
         ServizioAule s = servizioCheNonSalva();
 
         assertThrows( SalvataggioException.class, () -> s.cancella( "A1" ) );

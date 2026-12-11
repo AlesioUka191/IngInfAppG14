@@ -5,6 +5,7 @@ skinparam packageStyle rectangle
 
 package "it.unisa.g14" {
   class Main
+  class Avvio
   package "gui" as gui {
   }
   package "servizi" as servizi {
@@ -22,6 +23,7 @@ package "JavaFX" as javafx <<libreria>> {
 package "Jackson" as jackson <<libreria>> {
 }
 
+Avvio ..> Main : avvio dal file .jar
 Main ..> gui : carica FinestraPrincipale.fxml
 Main ..> javafx
 gui ..> servizi

@@ -8,14 +8,12 @@ import it.unisa.g14.modello.TipoAttivita;
 import java.time.LocalDate;
 import java.time.LocalTime;
 import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 
 /**
  * @brief Test di ControlloSovrapposizioni: regola inizioA < fineB e inizioB < fineA, prima l'aula poi il docente (FI3.3, FI3.4).
  * @author Alesio Uka
  */
-@Disabled( "Da attivare quando ControlloSovrapposizioni.verifica è implementato" )
 class ControlloSovrapposizioniTest {
 
     /** Giorno usato nei test: sempre nel futuro. */
@@ -41,7 +39,7 @@ class ControlloSovrapposizioniTest {
     void prepara() {
         archivio = new Archivio();
         esistente = pren( "A1", "v.zampoli@unisa.it", giorno, 10, 12 );
-        archivio.getPrenotazioni().add( esistente );
+        archivio.aggiungiPrenotazione( esistente );
         controllo = new ControlloSovrapposizioni( archivio );
     }
 

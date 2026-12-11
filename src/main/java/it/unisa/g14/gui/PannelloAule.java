@@ -1,9 +1,16 @@
 package it.unisa.g14.gui;
 
+import it.unisa.g14.eccezioni.DatiNonValidiException;
+import it.unisa.g14.eccezioni.SalvataggioException;
 import it.unisa.g14.modello.Aula;
 import it.unisa.g14.servizi.ServizioAule;
+import java.util.ArrayList;
+import java.util.List;
+import javafx.beans.property.SimpleStringProperty;
 import javafx.fxml.FXML;
+import static it.unisa.g14.gui.Avvisi.*;
 import javafx.scene.control.*;
+import javafx.scene.control.cell.PropertyValueFactory;
 
 /**
  * @brief Controller del pannello di gestione delle aule.
@@ -35,7 +42,28 @@ public class PannelloAule {
      */
     @FXML
     public void initialize() {
-        // TODO: collegare le colonne con PropertyValueFactory e il listener di selezione riga
+        // PropertyValueFactory chiama il getter con quel nome: "codice" -> getCodice()
+        colCodice.setCellValueFactory(new PropertyValueFactory<>("codice"));
+        colNome.setCellValueFactory(new PropertyValueFactory<>("nome"));
+        colEdificio.setCellValueFactory(new PropertyValueFactory<>("edificio"));
+        colPiano.setCellValueFactory(new PropertyValueFactory<>("piano"));
+        colCapienza.setCellValueFactory(new PropertyValueFactory<>("capienza"));
+        // questa colonna non corrisponde a un getter (mostra "Sì"/"No"), quindi si usa una lambda
+        colAgibile.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().isAgibile() ? "Sì" : "No"));
+
+        // selezionando una riga, i suoi dati vanno nei campi; il codice non si modifica
+        tabellaAule.getSelectionModel().selectedItemProperty().addListener((obs, vecchia, aula) -> {
+            if (aula == null) {
+                return;
+            }
+            campoCodice.setText(aula.getCodice());
+            campoCodice.setDisable(true);
+            campoNome.setText(aula.getNome());
+            campoEdificio.setText(aula.getEdificio());
+            campoPiano.setText(String.valueOf(aula.getPiano()));
+            campoCapienza.setText(String.valueOf(aula.getCapienza()));
+            checkNonAgibile.setSelected(!aula.isAgibile());
+        });
     }
 
     /**
@@ -48,12 +76,39 @@ public class PannelloAule {
     }
 
     private void aggiornaTabella() {
-        // TODO: caricare le aule da servizioAule dentro tabellaAule
+        if (servizioAule == null) {
+            return;
+        }
+        tabellaAule.getItems().setAll(servizioAule.elenco());
     }
 
     @FXML
     private void onCerca() {
-        // TODO: filtrare le aule per testo e capienza minima
+        if (servizioAule == null) {
+            return;
+        }
+        List<Aula> risultati = servizioAule.cerca(campoRicerca.getText());
+
+        String testoCapienza = campoCapienzaMin.getText().trim();
+        if (!testoCapienza.isEmpty()) {
+            int minima;
+            try {
+                minima = Integer.parseInt(testoCapienza);
+            } catch (NumberFormatException e) {
+                mostraErrore("La capienza minima deve essere un numero intero.");
+                return;
+            }
+            // cercaPerCapienza restituisce solo le aule agibili con capienza sufficiente
+            List<Aula> perCapienza = servizioAule.cercaPerCapienza(minima);
+            List<Aula> filtrate = new ArrayList<>();
+            for (Aula a : risultati) {
+                if (perCapienza.contains(a)) {
+                    filtrate.add(a);
+                }
+            }
+            risultati = filtrate;
+        }
+        tabellaAule.getItems().setAll(risultati);
     }
 
     @FXML
@@ -65,12 +120,40 @@ public class PannelloAule {
 
     @FXML
     private void onInserisci() {
-        // TODO: leggere i campi e chiamare servizioAule per inserire una nuova aula
+        Aula aula = leggiCampi();
+        if (aula == null) {
+            return;
+        }
+        try {
+            servizioAule.inserisci(aula);
+            aggiornaTabella();
+            onPulisci();
+        } catch (DatiNonValidiException e) {
+            mostraErrore(e.getMessage());
+        } catch (SalvataggioException e) {
+            mostraErrore(e.getMessage());
+        }
     }
 
     @FXML
     private void onModifica() {
-        // TODO: modificare l'aula selezionata tramite servizioAule
+        if (tabellaAule.getSelectionModel().getSelectedItem() == null) {
+            mostraErrore("Seleziona prima un'aula dalla tabella.");
+            return;
+        }
+        Aula aula = leggiCampi();
+        if (aula == null) {
+            return;
+        }
+        try {
+            servizioAule.modifica(aula);
+            aggiornaTabella();
+            onPulisci();
+        } catch (DatiNonValidiException e) {
+            mostraErrore(e.getMessage());
+        } catch (SalvataggioException e) {
+            mostraErrore(e.getMessage());
+        }
     }
 
     @FXML
@@ -92,12 +175,44 @@ public class PannelloAule {
             mostraErrore("Seleziona prima un'aula dalla tabella.");
             return;
         }
-        // TODO: chiedere conferma e cancellare tramite servizioAule
+        if (!chiediConferma("Cancellare l'aula " + selezionata.getCodice()
+                + "? Verranno cancellate anche le sue prenotazioni.")) {
+            return;
+        }
+        try {
+            servizioAule.cancella(selezionata.getCodice());
+            aggiornaTabella();
+            onPulisci();
+        } catch (SalvataggioException e) {
+            mostraErrore(e.getMessage());
+        }
     }
 
-    private void mostraErrore(String messaggio) {
-        Alert alert = new Alert(Alert.AlertType.ERROR, messaggio, ButtonType.OK);
-        alert.setHeaderText(null);
-        alert.showAndWait();
+    /**
+     * @brief Legge i campi del modulo e crea un'Aula.
+     * @return l'aula letta, oppure null se piano o capienza non sono numeri (l'errore è già mostrato)
+     */
+    private Aula leggiCampi() {
+        if (servizioAule == null) {
+            return null;
+        }
+        int piano;
+        int capienza;
+        try {
+            piano = Integer.parseInt(campoPiano.getText().trim());
+        } catch (NumberFormatException e) {
+            mostraErrore("Il piano deve essere un numero intero.");
+            return null;
+        }
+        try {
+            capienza = Integer.parseInt(campoCapienza.getText().trim());
+        } catch (NumberFormatException e) {
+            mostraErrore("La capienza deve essere un numero intero.");
+            return null;
+        }
+        Aula aula = new Aula(campoCodice.getText().trim(), campoNome.getText().trim(),
+                campoEdificio.getText().trim(), piano, capienza);
+        aula.setAgibile(!checkNonAgibile.isSelected());
+        return aula;
     }
 }

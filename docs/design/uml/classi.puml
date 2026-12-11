@@ -25,6 +25,9 @@ package modello {
     + setCapienza(capienza : int)
     + isAgibile() : boolean
     + setAgibile(agibile : boolean)
+    + equals(obj : Object) : boolean
+    + hashCode() : int
+    + toString() : String
   }
   class Docente {
     - email : String
@@ -37,6 +40,9 @@ package modello {
     + setNome(nome : String)
     + getCognome() : String
     + setCognome(cognome : String)
+    + equals(obj : Object) : boolean
+    + hashCode() : int
+    + toString() : String
   }
   class Prenotazione {
     - id : String
@@ -61,6 +67,9 @@ package modello {
     + getFine() : LocalTime
     + getIdSerie() : String
     + setIdSerie(idSerie : String)
+    + equals(obj : Object) : boolean
+    + hashCode() : int
+    + toString() : String
   }
   enum TipoAttivita {
     LEZIONE
@@ -77,13 +86,24 @@ package archivio {
     - docenti : List<Docente>
     - prenotazioni : List<Prenotazione>
     + Archivio()
-    + getAula() : List<Aula>
+    + getAule() : List<Aula>
     + getDocenti() : List<Docente>
     + getPrenotazioni() : List<Prenotazione>
+    + aggiungiAula(a : Aula)
+    + rimuoviAula(a : Aula)
+    + aggiungiDocente(d : Docente)
+    + rimuoviDocente(d : Docente)
+    + aggiungiPrenotazione(p : Prenotazione)
+    + rimuoviPrenotazione(p : Prenotazione)
     + trovaAula(codice : String) : Aula
     + trovaDocente(email : String) : Docente
     + trovaPrenotazione(id : String) : Prenotazione
   }
+  note right of Archivio
+    I getter restituiscono una copia della lista
+    (information hiding): l'archivio si modifica
+    solo con aggiungi... e rimuovi...
+  end note
   class ArchivioFile {
     - percorso : Path
     - percorsoBackup : Path
@@ -102,43 +122,52 @@ package servizi {
     - archivio : Archivio
     - file : ArchivioFile
     + ServizioAule(archivio : Archivio, file : ArchivioFile)
-    + inserisci(a : Aula) <<throws DatiNonValidiException>>
-    + modifica(a : Aula) <<throws DatiNonValidiException>>
-    + cancella(codice : String)
+    + inserisci(a : Aula) <<throws DatiNonValidiException, SalvataggioException>>
+    + modifica(a : Aula) <<throws DatiNonValidiException, SalvataggioException>>
+    + cancella(codice : String) <<throws SalvataggioException>>
     + elenco() : List<Aula>
     + cerca(testo : String) : List<Aula>
     + cercaPerCapienza(minima : int) : List<Aula>
-    + setAgibile(codice : String, agibile : boolean)
+    + setAgibile(codice : String, agibile : boolean) <<throws SalvataggioException>>
+    - validaDati(a : Aula) <<throws DatiNonValidiException>>
   }
   class ServizioDocenti {
     - archivio : Archivio
     - file : ArchivioFile
     + ServizioDocenti(archivio : Archivio, file : ArchivioFile)
-    + inserisci(d : Docente) <<throws DatiNonValidiException>>
-    + modifica(d : Docente) <<throws DatiNonValidiException>>
-    + cancella(email : String)
+    + inserisci(d : Docente) <<throws DatiNonValidiException, SalvataggioException>>
+    + modifica(d : Docente) <<throws DatiNonValidiException, SalvataggioException>>
+    + cancella(email : String) <<throws SalvataggioException>>
     + elenco() : List<Docente>
     + cerca(testo : String) : List<Docente>
+    - validaDati(d : Docente) <<throws DatiNonValidiException>>
   }
   class ServizioPrenotazioni {
     - {static} PRIMA_ORA : LocalTime
     - {static} ULTIMA_ORA : LocalTime
+    - {static} FORMATO_DATA : DateTimeFormatter
     - archivio : Archivio
     - file : ArchivioFile
     - controllo : ControlloSovrapposizioni
     + ServizioPrenotazioni(archivio : Archivio, file : ArchivioFile, controllo : ControlloSovrapposizioni)
-    + inserisci(p : Prenotazione) <<throws DatiNonValidiException, ConflittoException>>
-    + inserisciSerie(prima : Prenotazione, termine : LocalDate) : int <<throws DatiNonValidiException, ConflittoException>>
-    + cambiaAula(id : String, nuovaAula : String) <<throws DatiNonValidiException, ConflittoException>>
-    + cancella(id : String)
-    + cancellaSerie(idSerie : String)
+    + inserisci(p : Prenotazione) <<throws DatiNonValidiException, ConflittoException, SalvataggioException>>
+    + inserisciSerie(prima : Prenotazione, termine : LocalDate) : int <<throws DatiNonValidiException, ConflittoException, SalvataggioException>>
+    + cambiaAula(id : String, nuovaAula : String) <<throws DatiNonValidiException, ConflittoException, SalvataggioException>>
+    + cancella(id : String) <<throws SalvataggioException>>
+    + cancellaSerie(idSerie : String) <<throws SalvataggioException>>
     + cercaAuleLibere(data : LocalDate, inizio : LocalTime, fine : LocalTime) : List<Aula>
     + elenca(filtroAula : String, filtroDocente : String) : List<Prenotazione>
+    - validaDati(p : Prenotazione) <<throws DatiNonValidiException>>
+    - controllaNonPassata(data : LocalDate, inizio : LocalTime) <<throws DatiNonValidiException>>
+    - messaggioConflitto(c : Conflitto) : String
+    - vuoto(testo : String) : boolean
   }
   class ControlloSovrapposizioni {
     - archivio : Archivio
     + ControlloSovrapposizioni(archivio : Archivio)
     + verifica(p : Prenotazione, soloAula : boolean) : Conflitto
+    - stessaPrenotazione(a : Prenotazione, b : Prenotazione) : boolean
+    - stessoTesto(a : String, b : String) : boolean
     - siSovrappongono(a : Prenotazione, b : Prenotazione) : boolean
   }
   class Conflitto {
@@ -157,11 +186,16 @@ package eccezioni {
   class ConflittoException {
     + ConflittoException(messaggio : String)
   }
+  class SalvataggioException {
+    + SalvataggioException(messaggio : String)
+  }
 }
 
 package gui {
   class FinestraPrincipale {
+    - schedaPrenotazioni : Tab
     + initServizi(servizioAule : ServizioAule, servizioDocenti : ServizioDocenti, servizioPrenotazioni : ServizioPrenotazioni)
+    - onSchedaPrenotazioni()
   }
   class PannelloAule {
     - servizioAule : ServizioAule
@@ -179,11 +213,20 @@ package gui {
     - servizioDocenti : ServizioDocenti
     + initialize()
     + setServizio(servizioPrenotazioni : ServizioPrenotazioni, servizioAule : ServizioAule, servizioDocenti : ServizioDocenti)
+    + aggiornaTabella()
+  }
+  class Avvisi {
+    + {static} mostraErrore(messaggio : String)
+    + {static} mostraInfo(messaggio : String)
+    + {static} chiediConferma(messaggio : String) : boolean
   }
 }
 
 class Main {
   + start(stage : Stage) <<throws Exception>>
+  + {static} main(args : String[])
+}
+class Avvio {
   + {static} main(args : String[])
 }
 
@@ -208,9 +251,12 @@ ArchivioFile ..> Archivio : legge / scrive JSON
 
 ' eccezioni lanciate
 ServizioAule ..> DatiNonValidiException : <<throws>>
+ServizioAule ..> SalvataggioException : <<throws>>
 ServizioDocenti ..> DatiNonValidiException : <<throws>>
+ServizioDocenti ..> SalvataggioException : <<throws>>
 ServizioPrenotazioni ..> DatiNonValidiException : <<throws>>
 ServizioPrenotazioni ..> ConflittoException : <<throws>>
+ServizioPrenotazioni ..> SalvataggioException : <<throws>>
 
 ' gui -> servizi
 FinestraPrincipale *-- PannelloAule
@@ -221,6 +267,10 @@ PannelloDocenti --> ServizioDocenti
 PannelloPrenotazioni --> ServizioPrenotazioni
 PannelloPrenotazioni --> ServizioAule
 PannelloPrenotazioni --> ServizioDocenti
+PannelloAule ..> Avvisi : <<use>>
+PannelloDocenti ..> Avvisi : <<use>>
+PannelloPrenotazioni ..> Avvisi : <<use>>
 
+Avvio ..> Main : main(args)
 Main ..> FinestraPrincipale : carica FinestraPrincipale.fxml
 @enduml

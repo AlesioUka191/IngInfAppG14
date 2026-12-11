@@ -9,9 +9,6 @@ package it.unisa.g14.eccezioni;
  */
 public class SalvataggioException extends Exception {
 
-    /** Versione per la serializzazione Java, rishiesta dalle classi Exceprion */
-    private static final long serialVersionUID = 1L;
-
     /**
      * @brief Costruisce l'eccezione con un messaggio da mostrare all'utente.
      * @param messaggio la descrizione dell'errore

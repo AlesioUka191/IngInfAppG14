@@ -60,18 +60,20 @@ public class Main extends Application {
         // 4. avviso se il file era rotto (NF1.5)
         if (file.fileEraDanneggiato()) {
             Alert avviso = new Alert(Alert.AlertType.WARNING,
-                    "Il file dei dati era danneggiato: è stato rinominato in archivio.danneggiato"
+                    "Il file dei dati era danneggiato: è stato rinominato in archivio.danneggiato "
                             + "e il programma parte con un archivio vuoto.");
             avviso.setHeaderText("File dei dati danneggiato");
             avviso.showAndWait();
         }
     }
 
-        /**
-         * @brief Punto di ingresso del programma: avvia JavaFX.
-         * @param args gli argomenti da riga di comando (non usati)
-         */
-        public static void main( String[] args ) {
-            launch( args );
-        }
+    /**
+     * @brief Punto di ingresso del programma: avvia JavaFX.
+     *
+     * Dal .jar si parte invece da Avvio.main, che chiama questo metodo.
+     * @param args gli argomenti da riga di comando (non usati)
+     */
+    public static void main( String[] args ) {
+        launch( args );
     }
+}

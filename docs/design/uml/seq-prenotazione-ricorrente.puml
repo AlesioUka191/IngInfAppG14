@@ -39,15 +39,15 @@ alt almeno una data in conflitto (A5, FI3.5)
   PP --> Gestore : mostra le date in conflitto\n(nessuna occorrenza salvata)
 else nessun conflitto
   == Fase 2: salvataggio di tutte le occorrenze ==
-  SP -> SP : idSerie = nuovo identificativo
+  SP -> SP : idSerie = id della prima occorrenza
   loop per ogni occorrenza
     SP -> SP : occorrenza.setIdSerie(idSerie)
-    SP -> A : getPrenotazioni().add(occorrenza)
+    SP -> A : aggiungiPrenotazione(occorrenza)
   end
   SP -> AF : salva(archivio)
   alt IOException
-    SP -> A : getPrenotazioni().removeAll(occorrenze)
-    SP --> PP : errore di salvataggio (memoria e file restano uguali)
+    SP -> A : rimuoviPrenotazione(occorrenza), per ogni occorrenza
+    SP --> PP : throw SalvataggioException (memoria e file restano uguali)
   else salvataggio riuscito
     SP --> PP : numero di occorrenze create
     PP --> Gestore : conferma e tabella aggiornata

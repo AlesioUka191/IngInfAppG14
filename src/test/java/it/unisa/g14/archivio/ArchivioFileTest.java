@@ -27,9 +27,9 @@ class ArchivioFileTest {
     /** @brief Crea un archivio con un'aula, un docente e una prenotazione. */
     private Archivio archivioDiProva() {
         Archivio a = new Archivio();
-        a.getAule().add( new Aula( "A1", "Aula Magna", "F3", 0, 200 ) );
-        a.getDocenti().add( new Docente( "v.zampoli@unisa.it", "Vittorio", "Zampoli" ) );
-        a.getPrenotazioni().add( new Prenotazione( "A1", "v.zampoli@unisa.it", TipoAttivita.LEZIONE,
+        a.aggiungiAula( new Aula( "A1", "Aula Magna", "F3", 0, 200 ) );
+        a.aggiungiDocente( new Docente( "v.zampoli@unisa.it", "Vittorio", "Zampoli" ) );
+        a.aggiungiPrenotazione( new Prenotazione( "A1", "v.zampoli@unisa.it", TipoAttivita.LEZIONE,
                 "Analisi 2", LocalDate.now().plusDays( 7 ),
                 LocalTime.of( 9, 0 ), LocalTime.of( 11, 0 ) ) );
         return a;

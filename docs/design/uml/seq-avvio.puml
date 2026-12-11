@@ -13,12 +13,6 @@ participant ":ServizioPrenotazioni" as SP
 participant ":FXMLLoader" as FX
 participant ":FinestraPrincipale" as FP
 
-note over Main
-  Sequenza prevista dalle firme dei metodi.
-  Oggi Main.start carica solo FinestraPrincipale.fxml:
-  la creazione di archivio e servizi va aggiunta entro il 14/12.
-end note
-
 [-> Main : start(stage)
 Main -> AF ** : new ArchivioFile(Path.of("archivio.json"))
 Main -> AF : carica()
