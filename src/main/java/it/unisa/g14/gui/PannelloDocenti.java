@@ -1,7 +1,11 @@
 package it.unisa.g14.gui;
 
+import it.unisa.g14.eccezioni.DatiNonValidiException;
+import it.unisa.g14.eccezioni.SalvataggioException;
 import it.unisa.g14.modello.Docente;
 import it.unisa.g14.servizi.ServizioDocenti;
+import java.util.Optional;
+import javafx.beans.property.SimpleStringProperty;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 
@@ -28,7 +32,20 @@ public class PannelloDocenti {
      */
     @FXML
     public void initialize() {
-        // TODO: collegare le colonne con PropertyValueFactory e disabilitare campoEmail alla selezione
+        colEmail.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getEmail()));
+        colNome.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getNome()));
+        colCognome.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getCognome()));
+
+        // selezionando una riga, i suoi dati vanno nei campi; l'e-mail non si modifica
+        tabellaDocenti.getSelectionModel().selectedItemProperty().addListener((obs, vecchio, docente) -> {
+            if (docente == null) {
+                return;
+            }
+            campoEmail.setText(docente.getEmail());
+            campoEmail.setDisable(true);
+            campoNome.setText(docente.getNome());
+            campoCognome.setText(docente.getCognome());
+        });
     }
 
     /**
@@ -41,12 +58,18 @@ public class PannelloDocenti {
     }
 
     private void aggiornaTabella() {
-        // TODO: caricare i docenti da servizioDocenti dentro tabellaDocenti
+        if (servizioDocenti == null) {
+            return;
+        }
+        tabellaDocenti.getItems().setAll(servizioDocenti.elenco());
     }
 
     @FXML
     private void onCerca() {
-        // TODO: filtrare i docenti per cognome o e-mail
+        if (servizioDocenti == null) {
+            return;
+        }
+        tabellaDocenti.getItems().setAll(servizioDocenti.cerca(campoRicerca.getText()));
     }
 
     @FXML
@@ -57,12 +80,34 @@ public class PannelloDocenti {
 
     @FXML
     private void onInserisci() {
-        // TODO: inserire un nuovo docente tramite servizioDocenti
+        if (servizioDocenti == null) {
+            return;
+        }
+        try {
+            servizioDocenti.inserisci(leggiCampi());
+            aggiornaTabella();
+            onPulisci();
+        } catch (DatiNonValidiException | SalvataggioException e) {
+            mostraErrore(e.getMessage());
+        }
     }
 
     @FXML
     private void onModifica() {
-        // TODO: aggiornare nome/cognome del docente selezionato tramite servizioDocenti
+        if (servizioDocenti == null) {
+            return;
+        }
+        if (tabellaDocenti.getSelectionModel().getSelectedItem() == null) {
+            mostraErrore("Seleziona prima un docente dalla tabella.");
+            return;
+        }
+        try {
+            servizioDocenti.modifica(leggiCampi());
+            aggiornaTabella();
+            onPulisci();
+        } catch (DatiNonValidiException | SalvataggioException e) {
+            mostraErrore(e.getMessage());
+        }
     }
 
     @FXML
@@ -81,7 +126,29 @@ public class PannelloDocenti {
             mostraErrore("Seleziona prima un docente dalla tabella.");
             return;
         }
-        // TODO: chiedere conferma e cancellare tramite servizioDocenti
+        if (!chiediConferma("Cancellare il docente " + selezionato.getNome() + " "
+                + selezionato.getCognome() + "?")) {
+            return;
+        }
+        try {
+            servizioDocenti.cancella(selezionato.getEmail());
+            aggiornaTabella();
+            onPulisci();
+        } catch (SalvataggioException e) {
+            mostraErrore(e.getMessage());
+        }
+    }
+
+    private Docente leggiCampi() {
+        return new Docente(campoEmail.getText().trim(), campoNome.getText().trim(),
+                campoCognome.getText().trim());
+    }
+
+    private boolean chiediConferma(String messaggio) {
+        Alert alert = new Alert(Alert.AlertType.CONFIRMATION, messaggio, ButtonType.YES, ButtonType.NO);
+        alert.setHeaderText(null);
+        Optional<ButtonType> scelta = alert.showAndWait();
+        return scelta.isPresent() && scelta.get() == ButtonType.YES;
     }
 
     private void mostraErrore(String messaggio) {
